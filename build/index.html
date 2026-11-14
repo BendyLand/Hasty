@@ -3,180 +3,492 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hasty Example</title>
+    <title>Hasty — Component &amp; Feature Showcase</title>
+    <meta name="description" content="Interactive static showcase of Hasty layouts, StyleSheets, Markdown, and UI components.">
+    <meta property="og:title" content="Hasty — Static Site Generator for Dart">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
-    <div id="app" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 24.0px; margin: 0.0px; font-family: sans-serif; max-width: 800.0px">
-      <header>
-        <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
-          <h1 style="color: #6366f1">Hasty</h1>
-          <div style="flex: 1"></div>
-          <nav style="display: flex; flex-direction: row; align-items: center; gap: 16px">
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#components">Components</a>
-            <a href="#specs">Specs</a>
-            <a href="#contact">Contact</a>
-          </nav>
+    <div>
+      <!-- Shared site header generated via emitSite(layout: ...) -->
+      <header style="background-color: #ffffff; border-bottom: 1px solid #d1d5db; position: sticky; top: 0.0px; z-index: 20">
+        <div style="padding-right: 24.0px; padding-left: 24.0px; max-width: 980.0px; box-sizing: border-box; width: 100%; margin-left: auto; margin-right: auto">
+          <div style="padding-top: 14.0px; padding-bottom: 14.0px">
+            <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+              <a href="./index.html" style="text-decoration: none">
+                <div style="gap: 10.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                  <div style="color: #ffffff; background-color: #6366f1; font-size: 14.0px; font-weight: 600; width: 34.0px; height: 34.0px; border-radius: 17.0px; display: flex; justify-content: center; align-items: center">
+                    <span>H</span>
+                  </div>
+                  <strong style="color: #1e293b; font-size: 20.0px">Hasty</strong>
+                  <span style="color: #6366f1; background-color: rgba(99, 102, 241, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">v0.0.4</span>
+                </div>
+              </a>
+              <div style="flex: 1"></div>
+              <nav style="gap: 16.0px; display: flex; flex-direction: row; align-items: center">
+                <a href="./index.html" style="color: #6366f1; font-weight: 700; text-decoration: none">Showcase</a>
+                <a href="./index.html#layouts" style="color: #374151; text-decoration: none">Layouts</a>
+                <a href="./index.html#components" style="color: #374151; text-decoration: none">Components</a>
+                <div role="separator" style="background-color: #d1d5db; margin-right: 4.0px; margin-left: 4.0px; width: 1.0px; align-self: stretch"></div>
+                <a href="./markdown-guide.html" style="color: #14b8a6; font-weight: 600; text-decoration: none">Markdown Guide →</a>
+              </nav>
+            </div>
+          </div>
         </div>
       </header>
-      <div style="padding: 48.0px">
-        <div style="display: flex; justify-content: center; align-items: center">
-          <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8.0px">
-            <h2 style="color: #374151; text-align: center">Build HTML in pure Dart.</h2>
-            <p>No templates. No raw strings. Just composable functions and type-safe styles.</p>
+      <main>
+        <div style="padding-right: 24.0px; padding-left: 24.0px; max-width: 980.0px; box-sizing: border-box; width: 100%; margin-left: auto; margin-right: auto">
+          <div style="padding-top: 28.0px; padding-bottom: 28.0px">
+            <div style="gap: 40.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+              <nav style="font-size: 14.0px; gap: 8.0px; display: flex" aria-label="Breadcrumb">
+                <a href="./index.html" style="color: #6366f1; text-decoration: none">Hasty</a>
+                <span style="color: #6b7280">/</span>
+                <span style="color: #374151; font-weight: 600" aria-current="page">Component &amp; Feature Showcase</span>
+              </nav>
+              <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(20, 184, 166, 0.1)); padding: 36.0px; border-radius: 16.0px; border: 1px solid rgba(99, 102, 241, 0.25)">
+                <section style="padding-top: 8.0px; padding-bottom: 8.0px">
+                  <div style="gap: 16.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center">
+                    <span style="color: #6366f1; background-color: rgba(99, 102, 241, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">SwiftUI-Inspired Static Site Generator</span>
+                    <h1 style="color: #000000; margin: 0.0px; font-size: 40.0px; font-weight: 800; text-align: center">Build complete static sites in pure Dart.</h1>
+                    <p style="color: #6b7280; margin: 0.0px; font-size: 18.0px; max-width: 640.0px; text-align: center">Compose Flexbox &amp; CSS Grid layouts, type-safe StyleSheets, zero-dependency Markdown, and accessible UI components — with zero templates.</p>
+                    <div style="gap: 12.0px; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center">
+                      <a href="./markdown-guide.html" style="text-decoration: none">
+                        <button type="button" style="color: #ffffff; background-color: #3b82f6; padding: 10.0px; font-weight: 600; border-radius: 6.0px"><span>📖</span> Read Markdown Guide</button>
+                      </a>
+                      <button type="button" style="color: #3b82f6; background-color: transparent; padding: 10.0px; font-weight: 500; border-radius: 6.0px; border: 1px solid #3b82f6" data-dialog-open="release-modal"><span>✨</span> Open Native Dialog</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <dialog id="release-modal" style="padding: 24.0px; max-width: 460.0px; border-radius: 12.0px; border: 1px solid #d1d5db; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" aria-labelledby="modal-heading">
+                <div style="gap: 12.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                  <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                    <h3 id="modal-heading" style="margin: 0.0px">Native HTML &lt;dialog&gt;</h3>
+                    <div style="flex: 1"></div>
+                    <button type="button" style="color: #374151; background-color: transparent; padding: 10.0px; border-radius: 6.0px" data-dialog-close="true" aria-label="Close dialog">✕</button>
+                  </div>
+                  <p>This modal uses Hasty's semantic <code>dialog(...)</code> tag, <code>data-*</code> attributes, and <code>aria-*</code> metadata — styled via <code>dialog::backdrop</code> in <code>StyleSheet</code>.</p>
+                  <div style="display: flex; flex-direction: row; justify-content: flex-end; align-items: center">
+                    <button type="button" style="color: #ffffff; background-color: #3b82f6; padding: 10.0px; font-weight: 600; border-radius: 6.0px" data-dialog-close="true">Got it</button>
+                  </div>
+                </div>
+              </dialog>
+              <section id="metrics" style="padding-top: 8.0px; padding-bottom: 8.0px">
+                <div style="gap: 16.0px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+                  <div class="hover-card" style="background-color: #6366f1; padding: 16.0px; border-radius: 8.0px">
+                    <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center">
+                      <p style="font-size: 28.0px; text-align: center">⚡</p>
+                      <h3 style="color: #ffffff; font-weight: 700; text-align: center">0 deps</h3>
+                      <small style="color: #ffffff; text-align: center">Zero HTML/Markdown parser bloat</small>
+                    </div>
+                  </div>
+                  <div class="hover-card" style="background-color: #14b8a6; padding: 16.0px; border-radius: 8.0px">
+                    <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center">
+                      <p style="font-size: 28.0px; text-align: center">🧩</p>
+                      <h3 style="color: #ffffff; font-weight: 700; text-align: center">55+ APIs</h3>
+                      <small style="color: #ffffff; text-align: center">Tags, layouts &amp; pre-styled components</small>
+                    </div>
+                  </div>
+                  <div class="hover-card" style="background-color: #10b981; padding: 16.0px; border-radius: 8.0px">
+                    <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center">
+                      <p style="font-size: 28.0px; text-align: center">✅</p>
+                      <h3 style="color: #ffffff; font-weight: 700; text-align: center">100%</h3>
+                      <small style="color: #ffffff; text-align: center">HTML-escaped by construction</small>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div role="separator" style="border-top: 1.0px solid #d1d5db; width: 100%"></div>
+              <section id="layouts">
+                <h2>Layout Primitives</h2>
+                <div style="width: 8.0px; height: 8.0px; flex-shrink: 0"></div>
+                <p>Combine <code>vStack</code>, <code>hStack</code>, <code>zStack</code>, <code>grid</code>, <code>wrap</code>, <code>expanded</code>, and <code>container</code> without writing raw CSS rules.</p>
+                <div style="width: 16.0px; height: 16.0px; flex-shrink: 0"></div>
+                <div style="gap: 16.0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210.0px, 1fr))">
+                  <div class="hover-card" style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid rgba(99, 102, 241, 0.4); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)">
+                    <div style="gap: 8.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start">
+                      <span style="color: #6366f1; background-color: rgba(99, 102, 241, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">grid()</span>
+                      <h4 style="color: #1e293b; margin: 0.0px">Auto-Fit CSS Grid</h4>
+                      <p style="margin: 0.0px; font-size: 14.0px">Pass minChildWidth: 210 and columns wrap responsively with zero media queries.</p>
+                    </div>
+                  </div>
+                  <div class="hover-card" style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <div style="gap: 8.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start">
+                      <span style="color: #a855f7; background-color: rgba(168, 85, 247, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Style + Style</span>
+                      <h4 style="color: #1e293b; margin: 0.0px">Composable Styles</h4>
+                      <p style="margin: 0.0px; font-size: 14.0px">Merge and override Style objects cleanly with + or copyWith().</p>
+                    </div>
+                  </div>
+                  <div class="hover-card" style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <div style="gap: 8.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start">
+                      <span style="color: #14b8a6; background-color: rgba(20, 184, 166, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">StyleSheet</span>
+                      <h4 style="color: #1e293b; margin: 0.0px">Hover &amp; @media</h4>
+                      <p style="margin: 0.0px; font-size: 14.0px">Hover over these cards to see .hover-card rules rendered from StyleSheet.</p>
+                    </div>
+                  </div>
+                  <div class="hover-card" style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <div style="gap: 8.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start">
+                      <span style="color: #f59e0b; background-color: rgba(245, 158, 11, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">emitSite()</span>
+                      <h4 style="color: #1e293b; margin: 0.0px">Multi-Page SSG</h4>
+                      <p style="margin: 0.0px; font-size: 14.0px">Shared layouts, relative CSS linking, pretty URLs, and XML sitemaps.</p>
+                    </div>
+                  </div>
+                </div>
+                <div style="width: 24.0px; height: 24.0px; flex-shrink: 0"></div>
+                <div class="split-row" style="gap: 20.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: stretch">
+                  <div class="split-col" style="flex: 3; min-width: 0">
+                    <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                      <h3 style="margin-top: 0.0px">Layered Media with zStack + figure</h3>
+                      <div style="width: 8.0px; height: 8.0px; flex-shrink: 0"></div>
+                      <figure>
+                        <div style="position: relative">
+                          <img src="data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;480&quot; height=&quot;220&quot; viewBox=&quot;0 0 480 220&quot;><defs><linearGradient id=&quot;g&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;%236366f1&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;%2314b8a6&quot;/></linearGradient></defs><rect width=&quot;480&quot; height=&quot;220&quot; rx=&quot;12&quot; fill=&quot;url(%23g)&quot;/><circle cx=&quot;90&quot; cy=&quot;110&quot; r=&quot;42&quot; fill=&quot;rgba(255,255,255,0.2)&quot;/><text x=&quot;155&quot; y=&quot;105&quot; fill=&quot;white&quot; font-family=&quot;sans-serif&quot; font-size=&quot;24&quot; font-weight=&quot;bold&quot;>Hasty 0.0.4</text><text x=&quot;155&quot; y=&quot;135&quot; fill=&quot;rgba(255,255,255,0.88)&quot; font-family=&quot;sans-serif&quot; font-size=&quot;14&quot;>Typed HTML + CSS + Markdown</text></svg>" alt="Hasty 0.0.4 banner graphic" loading="lazy" style="border-radius: 10.0px; display: block">
+                          <div style="position: absolute; top: 12.0px; right: 12.0px">
+                            <span style="color: #ffffff; background-color: #1e293b; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Pinned via zStack</span>
+                          </div>
+                        </div>
+                        <div style="width: 8.0px; height: 8.0px; flex-shrink: 0"></div>
+                        <figcaption style="color: #6b7280; font-size: 12.0px">Figure 1 — <code>zStack</code> layers an absolute <code>badge</code> over a responsive SVG <code>img</code>.</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                  <div class="split-col" style="flex: 2; min-width: 0">
+                    <aside>
+                      <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; border-left: 4px solid #14b8a6; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                        <h3 style="margin-top: 0.0px">Semantic Prose &amp; Specs</h3>
+                        <div style="width: 8.0px; height: 8.0px; flex-shrink: 0"></div>
+                        <p>Inline tags support <mark>highlighted notes</mark>, <del>templates</del> <ins>pure functions</ins>, <abbr title="Static Site Generator">SSG</abbr>, H<sub>2</sub>O, and O(n<sup>2</sup>).</p>
+                        <div style="width: 10.0px; height: 10.0px; flex-shrink: 0"></div>
+                        <p>Build shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></p>
+                        <div role="separator" style="margin-top: 12.0px; margin-bottom: 12.0px; border-top: 1.0px solid #d1d5db; width: 100%"></div>
+                        <dl style="font-size: 13.0px">
+                          <dt style="color: #1e293b; margin-top: 6.0px; font-weight: 600">SDK Target</dt>
+                          <dd style="color: #6b7280; margin-left: 0.0px">Dart ^3.10.7</dd>
+                          <dt style="color: #1e293b; margin-top: 6.0px; font-weight: 600">Color Modes</dt>
+                          <dd style="color: #6b7280; margin-left: 0.0px">Hex, RGB(A), HSL(A), CSS Vars</dd>
+                          <dt style="color: #1e293b; margin-top: 6.0px; font-weight: 600">Lighthouse Gauge</dt>
+                          <dd style="color: #6b7280; margin-left: 0.0px">
+                            <meter value="98.0" min="0.0" max="100.0" low="50.0" high="85.0" optimum="100.0"></meter>
+                          </dd>
+                        </dl>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+              </section>
+              <div role="separator" style="border-top: 1.0px solid #d1d5db; width: 100%"></div>
+              <section id="components">
+                <h2>UI Component Library</h2>
+                <div style="width: 16.0px; height: 16.0px; flex-shrink: 0"></div>
+                <div style="gap: 28.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                  <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <h3 style="margin-top: 0.0px">Button Variants &amp; Badges</h3>
+                    <div style="width: 10.0px; height: 10.0px; flex-shrink: 0"></div>
+                    <div style="gap: 10.0px; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center">
+                      <button type="button" style="color: #ffffff; background-color: #3b82f6; padding: 10.0px; font-weight: 600; border-radius: 6.0px">Primary</button>
+                      <button type="button" style="color: #374151; background-color: #d1d5db; padding: 10.0px; border-radius: 6.0px">Secondary</button>
+                      <button type="button" style="color: #3b82f6; background-color: transparent; padding: 10.0px; font-weight: 500; border-radius: 6.0px; border: 1px solid #3b82f6">Outline</button>
+                      <button type="button" style="color: #ffffff; background-color: #ef4444; padding: 10.0px; font-weight: 600; border-radius: 6.0px">Danger</button>
+                      <button type="button" style="color: #374151; background-color: transparent; padding: 10.0px; border-radius: 6.0px">Ghost</button>
+                      <button type="button" style="color: #3b82f6; background-color: #ffffff; padding: 10.0px; border-radius: 24.0px; border: 2px solid #3b82f6">Floating</button>
+                      <button type="button" style="color: #374151; background-color: #d1d5db; padding: 10.0px; border-radius: 6.0px" disabled>Disabled</button>
+                    </div>
+                    <div role="separator" style="margin-top: 16.0px; margin-bottom: 16.0px; border-top: 1.0px solid #d1d5db; width: 100%"></div>
+                    <div style="gap: 8.0px; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center">
+                      <span style="color: #ffffff; background-color: #22c55e; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Solid Green</span>
+                      <span style="color: #6366f1; background-color: rgba(99, 102, 241, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Subtle Indigo</span>
+                      <span style="color: #14b8a6; background-color: transparent; padding-top: 2.0px; padding-right: 8.0px; padding-bottom: 2.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; border: 1px solid #14b8a6; display: inline-block">Outline Teal</span>
+                      <span style="color: #f43f5e; background-color: rgba(244, 63, 94, 0.15); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Subtle Rose</span>
+                      <span style="color: #ffffff; background-color: hsl(265, 83%, 57%); padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Custom HSL</span>
+                    </div>
+                  </div>
+                  <div style="gap: 20.0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320.0px, 1fr))">
+                    <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                      <h3 style="margin-top: 0.0px">Avatars</h3>
+                      <div style="width: 12.0px; height: 12.0px; flex-shrink: 0"></div>
+                      <div style="gap: 14.0px; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;80&quot; height=&quot;80&quot; viewBox=&quot;0 0 80 80&quot;><rect width=&quot;80&quot; height=&quot;80&quot; fill=&quot;%2306b6d4&quot;/><circle cx=&quot;40&quot; cy=&quot;31&quot; r=&quot;14&quot; fill=&quot;white&quot;/><path d=&quot;M16 72c4-14 16-22 24-22s20 8 24 22&quot; fill=&quot;white&quot;/></svg>" alt="Cyan user avatar" style="width: 48.0px; height: 48.0px; border-radius: 24.0px; display: inline-block; object-fit: cover">
+                        <div style="color: #ffffff; background-color: #6366f1; font-size: 19.0px; font-weight: 600; width: 48.0px; height: 48.0px; border-radius: 24.0px; display: flex; justify-content: center; align-items: center">
+                          <span>BL</span>
+                        </div>
+                        <div style="color: #ffffff; background-color: #10b981; font-size: 19.0px; font-weight: 600; width: 48.0px; height: 48.0px; border-radius: 24.0px; display: flex; justify-content: center; align-items: center">
+                          <span>DT</span>
+                        </div>
+                        <div style="color: #ffffff; background-color: #f43f5e; font-size: 16.0px; font-weight: 600; width: 40.0px; height: 40.0px; border-radius: 20.0px; display: flex; justify-content: center; align-items: center">
+                          <span>UI</span>
+                        </div>
+                      </div>
+                      <div style="width: 12.0px; height: 12.0px; flex-shrink: 0"></div>
+                      <small style="color: #6b7280">Supports circular image URLs (object-fit: cover) or automatic initials badges.</small>
+                    </div>
+                    <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                      <h3 style="margin-top: 0.0px">Progress Bars</h3>
+                      <div style="width: 12.0px; height: 12.0px; flex-shrink: 0"></div>
+                      <div style="gap: 12.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                        <div style="gap: 6.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                          <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                            <span style="color: #374151; font-size: 13.0px; font-weight: 500">Static Route Compilation</span>
+                            <div style="flex: 1"></div>
+                            <span style="color: #6b7280; font-size: 12.0px">92%</span>
+                          </div>
+                          <div style="background-color: #d1d5db; height: 8.0px; border-radius: 4.0px; overflow: hidden" role="progressbar" aria-valuenow="92.0" aria-valuemin="0" aria-valuemax="100.0" aria-label="Static Route Compilation">
+                            <div style="width: 92.0%; height: 100%; background-color: #6366f1; border-radius: 4.0px"></div>
+                          </div>
+                        </div>
+                        <div style="gap: 6.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                          <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                            <span style="color: #374151; font-size: 13.0px; font-weight: 500">Analyzer &amp; Test Coverage</span>
+                            <div style="flex: 1"></div>
+                            <span style="color: #6b7280; font-size: 12.0px">100%</span>
+                          </div>
+                          <div style="background-color: #d1d5db; height: 8.0px; border-radius: 4.0px; overflow: hidden" role="progressbar" aria-valuenow="100.0" aria-valuemin="0" aria-valuemax="100.0" aria-label="Analyzer &amp; Test Coverage">
+                            <div style="width: 100.0%; height: 100%; background-color: #10b981; border-radius: 4.0px"></div>
+                          </div>
+                        </div>
+                        <div style="gap: 6.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                          <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                            <span style="color: #374151; font-size: 13.0px; font-weight: 500">CSS Minification Ratio</span>
+                            <div style="flex: 1"></div>
+                            <span style="color: #6b7280; font-size: 12.0px">68%</span>
+                          </div>
+                          <div style="background-color: #d1d5db; height: 8.0px; border-radius: 4.0px; overflow: hidden" role="progressbar" aria-valuenow="68.0" aria-valuemin="0" aria-valuemax="100.0" aria-label="CSS Minification Ratio">
+                            <div style="width: 68.0%; height: 100%; background-color: #14b8a6; border-radius: 4.0px"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <h3 style="margin-top: 0.0px">Contextual Alerts</h3>
+                    <div style="width: 12.0px; height: 12.0px; flex-shrink: 0"></div>
+                    <div style="gap: 12.0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340.0px, 1fr))">
+                      <div style="color: #374151; background-color: rgba(59, 130, 246, 0.1); padding: 14.0px; border-radius: 6.0px; border-left: 4px solid #3b82f6" role="alert">
+                        <div style="gap: 12.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start">
+                          <span style="font-size: 18.0px">ℹ️</span>
+                          <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; flex: 1">
+                            <strong style="color: #000000; font-weight: 600">Info</strong>
+                            <p style="margin: 0.0px">Multi-page build includes index.html, markdown-guide.html, styles.css, and sitemap.xml.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="color: #374151; background-color: rgba(34, 197, 94, 0.1); padding: 14.0px; border-radius: 6.0px; border-left: 4px solid #22c55e" role="alert">
+                        <div style="gap: 12.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start">
+                          <span style="font-size: 18.0px">✅</span>
+                          <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; flex: 1">
+                            <strong style="color: #000000; font-weight: 600">Build Succeeded</strong>
+                            <p style="margin: 0.0px">All 148 unit tests passed with zero analyzer warnings.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="color: #374151; background-color: rgba(245, 158, 11, 0.1); padding: 14.0px; border-radius: 6.0px; border-left: 4px solid #f59e0b" role="alert">
+                        <div style="gap: 12.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start">
+                          <span style="font-size: 18.0px">⚠️</span>
+                          <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; flex: 1">
+                            <strong style="color: #000000; font-weight: 600">Optimization Tip</strong>
+                            <p style="margin: 0.0px">Pass minify: true in production to strip whitespace and HTML comments.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="color: #374151; background-color: rgba(239, 68, 68, 0.1); padding: 14.0px; border-radius: 6.0px; border-left: 4px solid #ef4444" role="alert">
+                        <div style="gap: 12.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start">
+                          <span style="font-size: 18.0px">⛔</span>
+                          <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; flex: 1">
+                            <strong style="color: #000000; font-weight: 600">Security Reminder</strong>
+                            <p style="margin: 0.0px">Never pass untrusted user input into raw() — prefer standard tags or markdown().</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3>Zero-JS Accordions (&lt;details&gt; &amp; &lt;summary&gt;)</h3>
+                    <div style="width: 10.0px; height: 10.0px; flex-shrink: 0"></div>
+                    <div style="gap: 8.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                      <details style="background-color: #ffffff; padding: 12.0px; border-radius: 8.0px; border: 1px solid #d1d5db" open>
+                        <summary style="font-weight: 600; cursor: pointer">How does Hasty handle hover states and @media queries?</summary>
+                        <div style="color: #374151; padding-top: 10.0px">
+                          <p>Define a <code>StyleSheet</code> with <code>CssRule</code> and <code>MediaQuery</code> entries. Each rule reuses the exact same typed <code>Style</code> class as inline styles.</p>
+                        </div>
+                      </details>
+                      <details style="background-color: #ffffff; padding: 12.0px; border-radius: 8.0px; border: 1px solid #d1d5db">
+                        <summary style="font-weight: 600; cursor: pointer">Does markdown() require external packages?</summary>
+                        <div style="color: #374151; padding-top: 10.0px">
+                          <p>No! <code>markdown()</code> is built directly into Hasty with zero external dependencies and emits safe Hasty <code>Node</code> trees.</p>
+                        </div>
+                      </details>
+                      <details style="background-color: #ffffff; padding: 12.0px; border-radius: 8.0px; border: 1px solid #d1d5db">
+                        <summary style="font-weight: 600; cursor: pointer">Can I generate multi-page websites with shared navigation?</summary>
+                        <div style="color: #374151; padding-top: 10.0px">
+                          <p>Yes — this very example uses <code>emitSite()</code> to share a sticky header, stylesheet, and footer across <a href="./index.html">index.html</a> and <a href="./markdown-guide.html">markdown-guide.html</a>.</p>
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div role="separator" style="border-top: 1.0px solid #d1d5db; width: 100%"></div>
+              <section id="markdown-preview">
+                <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                  <h2 style="margin: 0.0px">Built-In Markdown &amp; Code Blocks</h2>
+                  <div style="flex: 1"></div>
+                  <a href="./markdown-guide.html">Open Full Markdown Guide →</a>
+                </div>
+                <div style="width: 16.0px; height: 16.0px; flex-shrink: 0"></div>
+                <div style="gap: 20.0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360.0px, 1fr))">
+                  <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <div class="markdown-prose">
+                      <h3 id="live-markdown-output">Live Markdown Output</h3>
+                      <p>Hasty parses <strong>bold</strong>, <em>italic</em>, <del>strikethrough</del>, <code>inline code</code>, and snake_case names like <code>parse_markdown_nodes</code> cleanly.</p>
+                      <ul>
+                        <li>Automatic slug <code>id</code>s on headings</li>
+                        <li>Safe HTML escaping by default</li>
+                        <li>Seamless composition inside <code>card()</code> or <code>article()</code></li>
+                      </ul>
+                      <blockquote>
+                        <p>"Simplicity is prerequisite for reliability."</p>
+                      </blockquote>
+                    </div>
+                  </div>
+                  <div style="gap: 12.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                    <div style="background-color: #1e293b; border-radius: 8.0px; overflow: hidden">
+                      <div style="color: #d1d5db; padding-top: 8.0px; padding-right: 16.0px; padding-bottom: 8.0px; padding-left: 16.0px; font-size: 12.0px; font-family: monospace; border-bottom: 1px solid #374151">
+                        <span>example/hasty_example.dart</span>
+                      </div>
+                      <pre style="padding: 16.0px; margin: 0.0px; line-height: 1.6; overflow-x: auto"><code class="language-dart" style="color: #f8fafc; font-size: 13.0px; font-family: monospace">await emitSite(
+  [
+    SitePage(path: 'index', title: 'Home', body: home),
+    SitePage(path: 'markdown-guide', title: 'Guide', body: guide),
+  ],
+  sharedStyleSheet: siteStyles,
+  layout: siteLayout,
+  generateSitemap: true,
+  baseUrl: 'https://example.com',
+);</code></pre>
+                    </div>
+                    <blockquote style="color: #6b7280; padding-left: 12.0px; margin: 0.0px; font-size: 13.0px; font-style: italic; border-left: 3px solid #6366f1" cite="https://github.com/BendyLand/Hasty">Every code snippet in codeBlock() and markdown() escapes &lt;, &gt;, and &amp; automatically.</blockquote>
+                  </div>
+                </div>
+              </section>
+              <div role="separator" style="border-top: 1.0px solid #d1d5db; width: 100%"></div>
+              <section id="specs-and-contact">
+                <div style="gap: 24.0px; display: grid; align-items: flex-start; grid-template-columns: repeat(auto-fit, minmax(360.0px, 1fr))">
+                  <div id="specs" style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <h3 style="margin-top: 0.0px">Feature Matrix</h3>
+                    <div style="width: 10.0px; height: 10.0px; flex-shrink: 0"></div>
+                    <table style="font-size: 14.0px">
+                      <thead>
+                        <tr style="border-bottom: 2px solid #d1d5db">
+                          <th scope="col" style="padding: 8.0px; text-align: left">Module</th>
+                          <th scope="col" style="padding: 8.0px; text-align: left">Highlights</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style="border-bottom: 1px solid #f8fafc">
+                          <td style="padding: 8.0px">
+                            <code>layout</code>
+                          </td>
+                          <td style="color: #6b7280; padding: 8.0px">vStack, hStack, zStack, grid, wrap, container</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f8fafc">
+                          <td style="padding: 8.0px">
+                            <code>style</code>
+                          </td>
+                          <td style="color: #6b7280; padding: 8.0px">Style.merge (+), Shadows, Color.withOpacity</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f8fafc">
+                          <td style="padding: 8.0px">
+                            <code>stylesheet</code>
+                          </td>
+                          <td style="color: #6b7280; padding: 8.0px">CssRule, MediaQuery, :root variables</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f8fafc">
+                          <td style="padding: 8.0px">
+                            <code>markdown</code>
+                          </td>
+                          <td style="color: #6b7280; padding: 8.0px">Headings, lists, fences, quotes, links</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f8fafc">
+                          <td style="padding: 8.0px">
+                            <code>components</code>
+                          </td>
+                          <td style="color: #6b7280; padding: 8.0px">heroSection, alert, accordion, codeBlock</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f8fafc">
+                          <td style="padding: 8.0px">
+                            <code>generator</code>
+                          </td>
+                          <td style="color: #6b7280; padding: 8.0px">emit, emitSite, emitCss, renderDocument</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div id="contact" style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)">
+                    <h3 style="margin-top: 0.0px">Interactive Form Controls</h3>
+                    <div style="width: 10.0px; height: 10.0px; flex-shrink: 0"></div>
+                    <form action="/feedback" method="post" data-controller="feedback-form">
+                      <div style="gap: 12.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                        <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                          <label for="name">Name</label>
+                          <input type="text" name="name" id="name" placeholder="Ada Lovelace" autocomplete="name" style="padding: 8.0px; font-size: 14.0px; border-radius: 6.0px; border: 1px solid #d1d5db" required>
+                        </div>
+                        <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                          <label for="topic">Favorite Addition</label>
+                          <select name="topic" id="topic" style="padding: 8.0px; font-size: 14.0px; border-radius: 6.0px; border: 1px solid #d1d5db">
+                            <optgroup label="Core Engine">
+                              <option value="grid" selected>Responsive CSS Grid</option>
+                              <option value="stylesheet">Typed StyleSheet &amp; @media</option>
+                              <option value="markdown">Markdown-to-Node Parser</option>
+                            </optgroup>
+                            <optgroup label="Site Builder">
+                              <option value="emitsite">Multi-Page emitSite() &amp; Sitemap</option>
+                            </optgroup>
+                          </select>
+                        </div>
+                        <div style="gap: 4.0px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch">
+                          <label for="notes">Notes</label>
+                          <textarea name="notes" id="notes" placeholder="What will you build with Hasty?" rows="3" style="padding: 8.0px; font-size: 14.0px; border-radius: 6.0px; border: 1px solid #d1d5db"></textarea>
+                        </div>
+                        <button type="submit" style="color: #ffffff; background-color: #3b82f6; padding: 10.0px; font-weight: 600; border-radius: 6.0px">Send Feedback</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
-      </div>
-      <section id="about">
-        <h2>About</h2>
-        <p>Hasty is a SwiftUI-inspired static site generator for Dart.</p>
-        <ul>
-          <li>Compose pages with hStack, vStack, zStack, and spacer</li>
-          <li>Type-safe styles via Style and Colors — no raw CSS strings</li>
-          <li>Full form, table, and list support</li>
-          <li>Built-in HTML escaping and prettified output</li>
-        </ul>
-      </section>
-      <section id="components">
-        <h2>New Components</h2>
-        <section id="buttons">
-          <h3>Buttons</h3>
-          <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12.0px">
-            <button type="button" style="color: #ffffff; background-color: #3b82f6; padding: 10.0px; font-weight: 600; border-radius: 6.0px">Primary</button>
-            <button type="button" style="color: #374151; background-color: #d1d5db; padding: 10.0px; border-radius: 6.0px">Secondary</button>
-            <button type="button" style="color: #3b82f6; background-color: #ffffff; padding: 10.0px; border-radius: 24.0px; border: 2px solid #3b82f6" data-action="open-modal">Floating</button>
-            <button type="button" style="color: #ffffff; background-color: #a855f7; padding: 10.0px; border-radius: 6.0px" data-action="custom-action">Custom</button>
-          </div>
-        </section>
-        <section id="badges">
-          <h3>Badges</h3>
-          <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8.0px">
-            <span style="color: #ffffff; background-color: #22c55e; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Active</span>
-            <span style="color: #ffffff; background-color: #eab308; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Pending</span>
-            <span style="color: #ffffff; background-color: #ef4444; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Error</span>
-            <span style="color: #ffffff; background-color: #3b82f6; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Info</span>
-            <span style="color: #ffffff; background-color: #6b7280; padding-top: 3.0px; padding-right: 8.0px; padding-bottom: 3.0px; padding-left: 8.0px; font-size: 12.0px; font-weight: 600; border-radius: 12.0px; display: inline-block">Draft</span>
-          </div>
-        </section>
-        <section id="stat-cards">
-          <h3>Stat Cards</h3>
-          <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 16.0px">
-            <div style="background-color: #6366f1; padding: 16.0px; border-radius: 8.0px">
-              <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 4.0px">
-                <p style="font-size: 28.0px; text-align: center">🚀</p>
-                <h3 style="color: #ffffff; font-weight: 700; text-align: center">128</h3>
-                <small style="color: #ffffff; text-align: center">Deployments</small>
+      </main>
+      <footer style="background-color: #ffffff; margin-top: 48.0px; border-top: 1px solid #d1d5db">
+        <div style="padding-right: 24.0px; padding-left: 24.0px; max-width: 980.0px; box-sizing: border-box; width: 100%; margin-left: auto; margin-right: auto">
+          <div style="padding-top: 24.0px; padding-bottom: 24.0px">
+            <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+              <p>Built in pure Dart with <strong>Hasty</strong> · Updated <time datetime="2026-11-14">November 2026</time></p>
+              <div style="flex: 1"></div>
+              <div style="font-size: 13.0px; gap: 12.0px; display: flex; flex-direction: row; justify-content: flex-start; align-items: center">
+                <a href="./index.html">Home</a>
+                <div role="separator" style="background-color: #d1d5db; width: 1.0px; align-self: stretch"></div>
+                <a href="./markdown-guide.html">Markdown Guide</a>
+                <div role="separator" style="background-color: #d1d5db; width: 1.0px; align-self: stretch"></div>
+                <a href="./sitemap.xml">Sitemap XML</a>
               </div>
             </div>
-            <div style="background-color: #22c55e; padding: 16.0px; border-radius: 8.0px">
-              <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 4.0px">
-                <p style="font-size: 28.0px; text-align: center">✅</p>
-                <h3 style="color: #ffffff; font-weight: 700; text-align: center">99.9%</h3>
-                <small style="color: #ffffff; text-align: center">Uptime</small>
-              </div>
-            </div>
-            <div style="background-color: #14b8a6; padding: 16.0px; border-radius: 8.0px">
-              <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 4.0px">
-                <p style="font-size: 28.0px; text-align: center">⚡</p>
-                <h3 style="color: #ffffff; font-weight: 700; text-align: center">42ms</h3>
-                <small style="color: #ffffff; text-align: center">Avg. Response</small>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="inputs">
-          <h3>Inputs</h3>
-          <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 12.0px">
-            <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4.0px">
-              <label for="search">Search</label>
-              <input type="text" name="search" id="search" placeholder="Search..." data-controller="search" data-action="input->search#query">
-            </div>
-            <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4.0px">
-              <label for="notes">Notes</label>
-              <textarea name="notes" id="notes" placeholder="Add a note..." rows="3" data-controller="autogrow"></textarea>
-            </div>
-          </div>
-        </section>
-      </section>
-      <section id="features">
-        <h2>Features</h2>
-        <div style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 16.0px">
-          <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db">
-            <h3>Composable</h3>
-            <p>Build pages like Flutter widgets using hStack, vStack, and zStack.</p>
-          </div>
-          <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db">
-            <h3>Typed Styles</h3>
-            <p>Use Style and Colors for type-safe inline CSS.</p>
-          </div>
-          <div style="background-color: #ffffff; padding: 16.0px; border-radius: 8.0px; border: 1px solid #d1d5db">
-            <h3>Complete HTML</h3>
-            <p>Forms, tables, lists, media — all covered out of the box.</p>
           </div>
         </div>
-      </section>
-      <section id="specs">
-        <h2>Specs</h2>
-        <table style="width: 500.0px">
-          <caption>Feature Overview</caption>
-          <thead>
-            <tr>
-              <th scope="col">Feature</th>
-              <th scope="col">Supported</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Layout primitives</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td>Forms</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td>Tables</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td>HTML escaping</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td>Prettified output</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td>CLI arg parsing</td>
-              <td>Yes</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-      <section id="contact">
-        <h2>Contact</h2>
-        <form action="/contact" method="post">
-          <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 12.0px">
-            <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4.0px">
-              <label for="name">Name</label>
-              <input type="text" name="name" id="name" placeholder="Your name" required>
-            </div>
-            <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4.0px">
-              <label for="email">Email</label>
-              <input type="email" name="email" id="email" placeholder="you@example.com" required>
-            </div>
-            <div style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4.0px">
-              <label for="message">Message</label>
-              <textarea name="message" id="message" placeholder="Say hello..." rows="5" required></textarea>
-            </div>
-            <button type="submit">Send</button>
-          </div>
-        </form>
-      </section>
-      <footer style="color: #6b7280; margin-top: 48.0px">
-        <p>Built with Hasty.</p>
       </footer>
+      <script>document.querySelectorAll('[data-dialog-open]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const dlg = document.getElementById(btn.dataset.dialogOpen);
+    if (dlg && dlg.showModal) dlg.showModal();
+  });
+});
+document.querySelectorAll('[data-dialog-close]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const dlg = btn.closest('dialog');
+    if (dlg && dlg.close) dlg.close();
+  });
+});
+</script>
     </div>
   </body>
 </html>

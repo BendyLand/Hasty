@@ -5,6 +5,8 @@ class Node {
   final Map<String, String> attrs;
   final List<String> boolAttrs;
   final bool rawHtml;
+  final bool isComment;
+
   Node({
     required this.tag,
     this.content,
@@ -18,5 +20,38 @@ class Node {
              prev[curr.key] = curr.value!;
              return prev;
            }),
-       boolAttrs = boolAttrs ?? const [];
+       boolAttrs = boolAttrs ?? const [],
+       isComment = false;
+
+  /// Creates an unwrapped text node (or raw HTML fragment when [rawHtml] is true).
+  const Node.text(String this.content, {this.rawHtml = false})
+    : tag = '',
+      children = null,
+      attrs = const {},
+      boolAttrs = const [],
+      isComment = false;
+
+  /// Creates a transparent grouping of [children] rendered without a wrapper tag.
+  const Node.fragment(List<Node> this.children)
+    : tag = '',
+      content = null,
+      attrs = const {},
+      boolAttrs = const [],
+      rawHtml = false,
+      isComment = false;
+
+  /// Creates an HTML comment node (`<!-- ... -->`).
+  const Node.comment(String this.content)
+    : tag = '',
+      children = null,
+      attrs = const {},
+      boolAttrs = const [],
+      rawHtml = false,
+      isComment = true;
+
+  /// True when this node is an unwrapped text or raw HTML node.
+  bool get isText => tag.isEmpty && !isComment && content != null;
+
+  /// True when this node is a transparent fragment grouping child nodes.
+  bool get isFragment => tag.isEmpty && !isComment && content == null;
 }

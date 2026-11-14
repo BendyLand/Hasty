@@ -1,15 +1,21 @@
 name: hasty
 description: A SwiftUI-inspired static site generator for Dart. Build HTML with HStacks, VStacks, and zero CSS stress.
-version: 0.0.3
+version: 0.0.4
 repository: https://github.com/BendyLand/Hasty
+issue_tracker: https://github.com/BendyLand/Hasty/issues
 
 topics:
   - html
+  - ssg
   - static-site-generator
-  - web
+  - css
+  - markdown
 
 environment:
-  sdk: ^3.10.7
+  sdk: ^3.8.0
+
+executables:
+  hasty: hasty
 
 dependencies:
   mason_logger: ^0.3.3

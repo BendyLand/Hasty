@@ -1,37 +1,14 @@
 import 'package:hasty/src/node.dart';
 import 'package:hasty/src/style.dart';
 
-// Maps Flutter-like alignment names to CSS flexbox values.
-enum MainAxisAlignment {
-  start,
-  end,
-  center,
-  spaceBetween,
-  spaceAround,
-  spaceEvenly,
-}
+export 'package:hasty/src/style.dart'
+    show MainAxisAlignment, CrossAxisAlignment, FlexDirection;
 
-enum CrossAxisAlignment { start, end, center, stretch }
+enum Axis { horizontal, vertical }
 
-String _mainAxisCss(MainAxisAlignment a) => switch (a) {
-  MainAxisAlignment.start => 'flex-start',
-  MainAxisAlignment.end => 'flex-end',
-  MainAxisAlignment.center => 'center',
-  MainAxisAlignment.spaceBetween => 'space-between',
-  MainAxisAlignment.spaceAround => 'space-around',
-  MainAxisAlignment.spaceEvenly => 'space-evenly',
-};
-
-String _crossAxisCss(CrossAxisAlignment a) => switch (a) {
-  CrossAxisAlignment.start => 'flex-start',
-  CrossAxisAlignment.end => 'flex-end',
-  CrossAxisAlignment.center => 'center',
-  CrossAxisAlignment.stretch => 'stretch',
-};
-
-String? _mergeStyle(String base, Style? extra) {
-  if (extra == null || extra.inlineStyle.isEmpty) return base;
-  return '$base; ${extra.inlineStyle}';
+String? _styleAttr(Style style) {
+  final s = style.inlineStyle;
+  return s.isEmpty ? null : s;
 }
 
 /// Vertical stack of children — maps to a column flexbox div.
@@ -43,13 +20,15 @@ Node vStack({
   String? id,
   String? classes,
 }) {
-  final base =
-      'display: flex; flex-direction: column; '
-      'justify-content: ${_mainAxisCss(mainAxisAlignment)}; '
-      'align-items: ${_crossAxisCss(crossAxisAlignment)}';
+  final base = Style(
+    display: Display.flex,
+    flexDirection: FlexDirection.column,
+    justifyContent: mainAxisAlignment,
+    alignItems: crossAxisAlignment,
+  );
   return Node(
     tag: 'div',
-    attrs: {'id': id, 'class': classes, 'style': _mergeStyle(base, style)},
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
     children: children,
   );
 }
@@ -63,13 +42,15 @@ Node hStack({
   String? id,
   String? classes,
 }) {
-  final base =
-      'display: flex; flex-direction: row; '
-      'justify-content: ${_mainAxisCss(mainAxisAlignment)}; '
-      'align-items: ${_crossAxisCss(crossAxisAlignment)}';
+  final base = Style(
+    display: Display.flex,
+    flexDirection: FlexDirection.row,
+    justifyContent: mainAxisAlignment,
+    alignItems: crossAxisAlignment,
+  );
   return Node(
     tag: 'div',
-    attrs: {'id': id, 'class': classes, 'style': _mergeStyle(base, style)},
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
     children: children,
   );
 }
@@ -77,20 +58,132 @@ Node hStack({
 /// Layered stack — children are positioned on top of each other.
 /// The container is position:relative; children should use position:absolute.
 Node zStack({List<Node>? children, Style? style, String? id, String? classes}) {
+  const base = Style(position: Position.relative);
   return Node(
     tag: 'div',
-    attrs: {
-      'id': id,
-      'class': classes,
-      'style': _mergeStyle('position: relative', style),
-    },
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
     children: children,
   );
 }
 
-/// Flexible spacer that expands to fill available space in a flex container.
-Node spacer() {
-  return Node(tag: 'div', attrs: {'style': 'flex: 1'});
+/// CSS Grid container.
+///
+/// Provide [columns] for a fixed column count (e.g. `columns: 3`), or
+/// [minChildWidth] for an auto-responsive grid (`repeat(auto-fit, minmax(..., 1fr))`)
+/// that wraps columns automatically without media queries.
+Node grid({
+  int? columns,
+  double? minChildWidth,
+  double? gap,
+  double? rowGap,
+  double? columnGap,
+  CrossAxisAlignment? alignItems,
+  List<Node>? children,
+  Style? style,
+  String? id,
+  String? classes,
+}) {
+  final templateCols = minChildWidth != null
+      ? 'repeat(auto-fit, minmax(${minChildWidth}px, 1fr))'
+      : (columns != null ? 'repeat($columns, minmax(0, 1fr))' : null);
+  final base = Style(
+    display: Display.grid,
+    gridTemplateColumns: templateCols,
+    gap: gap,
+    rowGap: rowGap,
+    columnGap: columnGap,
+    alignItems: alignItems,
+  );
+  return Node(
+    tag: 'div',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
+    children: children,
+  );
+}
+
+/// Wrapping horizontal flex layout (like Flutter's `Wrap`).
+/// Automatically wraps children onto additional lines when space runs out.
+Node wrap({
+  List<Node>? children,
+  double? gap,
+  double? rowGap,
+  double? columnGap,
+  MainAxisAlignment alignment = MainAxisAlignment.start,
+  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+  Style? style,
+  String? id,
+  String? classes,
+}) {
+  final base = Style(
+    display: Display.flex,
+    flexDirection: FlexDirection.row,
+    flexWrap: FlexWrap.wrap,
+    justifyContent: alignment,
+    alignItems: crossAxisAlignment,
+    gap: gap,
+    rowGap: rowGap,
+    columnGap: columnGap,
+  );
+  return Node(
+    tag: 'div',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
+    children: children,
+  );
+}
+
+/// Horizontally centered page/section container with a configurable [maxWidth].
+Node container({
+  List<Node>? children,
+  Node? child,
+  double maxWidth = 960,
+  double? padding,
+  Style? style,
+  String? id,
+  String? classes,
+}) {
+  final base = Style(
+    maxWidth: maxWidth,
+    boxSizing: BoxSizing.borderBox,
+    paddingLeft: padding,
+    paddingRight: padding,
+    custom: const {
+      'width': '100%',
+      'margin-left': 'auto',
+      'margin-right': 'auto',
+    },
+  );
+  return Node(
+    tag: 'div',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
+    children: children ?? (child != null ? [child] : null),
+  );
+}
+
+/// Wraps a [child] so it expands proportionally inside an [hStack] or [vStack].
+Node expanded({
+  required Node child,
+  int flex = 1,
+  Style? style,
+  String? id,
+  String? classes,
+}) {
+  final base = Style(flex: '$flex', custom: const {'min-width': '0'});
+  return Node(
+    tag: 'div',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
+    children: [child],
+  );
+}
+
+/// Flexible spacer that expands to fill available space in a flex container,
+/// or occupies a fixed [size] in pixels when [size] is provided.
+Node spacer({double? size, int flex = 1}) {
+  if (size != null) {
+    final s = Style(width: size, height: size, flexShrink: 0);
+    return Node(tag: 'div', attrs: {'style': s.inlineStyle});
+  }
+  final s = Style(flex: '$flex');
+  return Node(tag: 'div', attrs: {'style': s.inlineStyle});
 }
 
 /// Wraps a single child with padding.
@@ -103,37 +196,70 @@ Node padding({
   double? right,
   double? bottom,
   double? left,
+  String? id,
+  String? classes,
 }) {
-  final parts = <String>[];
-  if (all != null) {
-    parts.add('padding: ${all}px');
-  } else {
-    if (vertical != null) {
-      parts.add('padding-top: ${vertical}px');
-      parts.add('padding-bottom: ${vertical}px');
-    }
-    if (horizontal != null) {
-      parts.add('padding-left: ${horizontal}px');
-      parts.add('padding-right: ${horizontal}px');
-    }
-    if (top != null) parts.add('padding-top: ${top}px');
-    if (right != null) parts.add('padding-right: ${right}px');
-    if (bottom != null) parts.add('padding-bottom: ${bottom}px');
-    if (left != null) parts.add('padding-left: ${left}px');
-  }
+  final s = all != null
+      ? Style(padding: all)
+      : Style(
+          paddingTop: top ?? vertical,
+          paddingRight: right ?? horizontal,
+          paddingBottom: bottom ?? vertical,
+          paddingLeft: left ?? horizontal,
+        );
   return Node(
     tag: 'div',
-    attrs: {'style': parts.join('; ')},
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(s)},
     children: [child],
   );
 }
 
 /// Centers a child both horizontally and vertically using flexbox.
-Node center({required Node child, Style? style}) {
-  final base = 'display: flex; justify-content: center; align-items: center';
+Node center({required Node child, Style? style, String? id, String? classes}) {
+  const base = Style(
+    display: Display.flex,
+    justifyContent: MainAxisAlignment.center,
+    alignItems: CrossAxisAlignment.center,
+  );
   return Node(
     tag: 'div',
-    attrs: {'style': _mergeStyle(base, style)},
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
     children: [child],
   );
 }
+
+/// Visual horizontal or vertical separator (inspired by SwiftUI's `Divider`).
+Node divider({
+  Axis axis = Axis.horizontal,
+  Color color = Colors.lightGray,
+  double thickness = 1,
+  double? spacing,
+  Style? style,
+  String? classes,
+}) {
+  final base = axis == Axis.horizontal
+      ? Style(
+          borderTop: '${thickness}px solid $color',
+          marginTop: spacing,
+          marginBottom: spacing,
+          custom: const {'width': '100%'},
+        )
+      : Style(
+          width: thickness,
+          backgroundColor: color,
+          alignSelf: AlignSelf.stretch,
+          marginLeft: spacing,
+          marginRight: spacing,
+        );
+  return Node(
+    tag: 'div',
+    attrs: {
+      'role': 'separator',
+      'class': classes,
+      'style': _styleAttr(base.merge(style)),
+    },
+  );
+}
+
+/// Groups multiple [children] without emitting a wrapper HTML tag (like SwiftUI's `Group` or React's `Fragment`).
+Node fragment(List<Node> children) => Node.fragment(children);

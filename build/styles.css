@@ -1,0 +1,106 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --brand: #6366f1;
+  --brand-dark: #4f46e5;
+  --surface: #ffffff;
+  --canvas: #f8fafc;
+}
+
+html {
+  font-family: system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #374151;
+  background-color: var(--canvas);
+  line-height: 1.6;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.92;
+  cursor: pointer;
+  transform: translateY(-1px);
+}
+
+button {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hover-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hover-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.markdown-prose h1, .markdown-prose h2, .markdown-prose h3 {
+  color: #1e293b;
+  margin-top: 20.0px;
+  margin-bottom: 8.0px;
+}
+
+.markdown-prose p, .markdown-prose ul, .markdown-prose ol, .markdown-prose blockquote, .markdown-prose pre {
+  margin-bottom: 14.0px;
+}
+
+.markdown-prose ul, .markdown-prose ol {
+  padding-left: 22.0px;
+}
+
+.markdown-prose code {
+  padding-top: 2.0px;
+  padding-right: 5.0px;
+  padding-bottom: 2.0px;
+  padding-left: 5.0px;
+  font-size: 13.0px;
+  font-family: ui-monospace, monospace;
+  border-radius: 4.0px;
+  background-color: rgba(99, 102, 241, 0.1);
+}
+
+.markdown-prose pre {
+  color: #f8fafc;
+  background-color: #1e293b;
+  padding: 16.0px;
+  border-radius: 8.0px;
+  overflow-x: auto;
+}
+
+.markdown-prose pre code {
+  color: #f8fafc;
+  background-color: transparent;
+  padding: 0.0px;
+}
+
+.markdown-prose blockquote {
+  color: #6b7280;
+  padding-left: 14.0px;
+  font-style: italic;
+  border-left: 4px solid #6366f1;
+}
+
+@media (max-width: 768px) {
+  .split-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .split-col {
+    min-width: 280.0px;
+  }
+}

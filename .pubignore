@@ -1,5 +1,6 @@
 # Generated output — not part of the package
 build/
+*.exe
 
 # Dart tooling
 .dart_tool/
@@ -10,3 +11,5 @@ fmt.sh
 lashfile
 summary.txt
 main
+review_notes.md
+sample_site.*

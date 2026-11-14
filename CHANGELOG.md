@@ -1,3 +1,58 @@
+## 0.0.4
+
+### Layout
+
+- Added `grid` — CSS Grid container supporting fixed column counts (`columns: 3`) or responsive auto-fitting columns (`minChildWidth: 240`) with zero media queries
+- Added `wrap` — wrapping horizontal flex layout (`flex-wrap: wrap`) for chips, tags, and button groups
+- Added `container` — horizontally centered page/section wrapper (`maxWidth`, `margin: 0 auto`, optional `padding`)
+- Added `expanded` — proportional flex item wrapper (`flex: n`)
+- Added `divider` — horizontal and vertical (`Axis`) visual separator
+- Added `fragment` — transparent fragment wrapper (`Node.fragment`) that groups sibling nodes without emitting a wrapper tag
+- Extended `spacer` with optional fixed `size` (pixels) and configurable `flex` factor
+
+### Styles & StyleSheets
+
+- Added `StyleSheet`, `CssRule`, and `MediaQuery` — compose `:root` CSS custom properties, box-sizing resets, `:hover` / `:focus` rules, and responsive `@media` queries using typed `Style` objects
+- Added `Style.copyWith`, `Style.merge`, and `Style + Style` operator for deduplicated style composition
+- Added `Shadows` presets (`none`, `sm`, `md`, `lg`, `xl`, `inner`)
+- Added `Color.hsl`, `Color.hsla`, `Color.cssVar`, `Color.withOpacity`, value equality, and new `Colors` palette constants (`offWhite`, `slate`, `rose`, `amber`, `emerald`, `cyan`)
+- Expanded `Style` with `background`, `fontStyle`, `textTransform`, `whiteSpace`, `borderStyle`, directional borders (`borderTop`/`Right`/`Bottom`/`Left`), `boxShadow`, `cursor`, `boxSizing`, `objectFit`, `overflowX`/`Y`, `transition`, `transform`, `flex`, `flexGrow`/`Shrink`, CSS Grid placement properties, and `listStyle`
+
+### Markdown
+
+- Added `markdown` and `parseMarkdownNodes` — zero-dependency Markdown-to-`Node` parser supporting ATX headings (with automatic slug `id`s), paragraphs, bold/italic/strikethrough/inline code, snake_case underscore preservation, links, images, fenced code blocks, blockquotes, ordered/unordered lists, and horizontal rules, with automatic HTML escaping
+
+### Components
+
+- Added `alert` (`AlertVariant`: `info`, `success`, `warning`, `error`) — accessible contextual callout banner
+- Added `accordion` and `accordionItem` — zero-JS collapsible panels built on `<details>` and `<summary>`
+- Added `heroSection` — prominent landing banner with eyebrow badge, headline, subtitle, and CTA actions
+- Added `breadcrumb` and `BreadcrumbItem` — accessible `<nav aria-label="Breadcrumb">` trail
+- Added `avatar` — circular image or initials fallback badge
+- Added `progressBar` — visual progress indicator with ARIA attributes and optional percentage readout
+- Added `codeBlock` — styled terminal/syntax snippet card with optional filename/language header
+- Added `BadgeVariant` (`solid`, `subtle`, `outline`) to `badge`
+
+### Tags & Rich Content
+
+- Text and inline containers (`p`, `li`, `span`, `strong`, `em`, `h1`–`h6`, `button`, etc.) now accept `String`, `Node`, or `List<Node>` for rich mixed inline content alongside `txt(...)`
+- Added `ButtonVariant.outline`, `ButtonVariant.danger`, and `ButtonVariant.ghost`
+- Added semantic HTML5 tags: `aside`, `figure`, `figcaption`, `details`, `summary`, `dialog`, `blockquote`, `pre`, `code`, `kbd`, `mark`, `small`, `del`, `ins`, `sub`, `sup`, `abbr`, `time`, `dl`, `dt`, `dd`, `video`, `audio`, `source`, `picture`, `iframe`, `progress`, `meter`, `meta`, `linkTag`, `script`, and `comment`
+- Added `aria-*`, `data-*`, `role`, and `id` support across containers and interactive elements
+
+### Generator & Multi-Page Sites
+
+- Added `renderDocument` — renders a complete `<!DOCTYPE html>` page string without disk I/O
+- Extended `emit` and `renderDocument` with SEO `description`, `meta` (including OpenGraph `og:*`), `favicon`, `stylesheets`, deferred `scripts`, inline `styleSheet`, custom `head` nodes, `bodyStyle`/`bodyClasses`, `minify`, and `quiet`
+- Added `SitePage` and `emitSite` — multi-page static site builder with shared layout wrappers, automatic relative stylesheet linking, `prettyUrls`, and `sitemap.xml` generation
+- Added `emitCss` for standalone `.css` file output
+
+### CLI / Argparse
+
+- Updated `bin/hasty.dart` (`runHastyCli`) into a full CLI runner (`./bin/hasty.exe <target.dart> [flags...]`) that executes target Hasty build scripts, forwards flags, and includes a built-in `hasty serve [dir] [--port=8080]` local preview server
+- Added `aliases`, `defaultsTo`, typed `option<T>()`, boolean `flag()`, `rest` passthrough args, and `formatHelp()` to `Parser`
+- Fixed `=` and `:` splitting so values containing URLs or query parameters are preserved intact
+
 ## 0.0.3
 
 ### Components
