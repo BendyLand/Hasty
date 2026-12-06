@@ -82,7 +82,7 @@ void main() {
       final navHtml = renderHtml(
         navBar(links: const [], style: const Style(gap: 24)),
       );
-      expect(navHtml, contains('gap: 24.0px'));
+      expect(navHtml, contains('gap: 24px'));
       expect('gap:'.allMatches(navHtml).length, 1);
     });
   });
@@ -141,14 +141,12 @@ void main() {
         fixed,
         contains('grid-template-columns: repeat(3, minmax(0, 1fr))'),
       );
-      expect(fixed, contains('gap: 16.0px'));
+      expect(fixed, contains('gap: 16px'));
 
       final responsive = renderHtml(grid(minChildWidth: 240, gap: 12));
       expect(
         responsive,
-        contains(
-          'grid-template-columns: repeat(auto-fit, minmax(240.0px, 1fr))',
-        ),
+        contains('grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))'),
       );
     });
 
@@ -158,38 +156,38 @@ void main() {
       );
       expect(html, contains('display: flex'));
       expect(html, contains('flex-wrap: wrap'));
-      expect(html, contains('gap: 8.0px'));
+      expect(html, contains('gap: 8px'));
     });
 
     test('container centers content with auto horizontal margins', () {
       final html = renderHtml(
         container(maxWidth: 1024, padding: 24, child: p('Centered')),
       );
-      expect(html, contains('max-width: 1024.0px'));
+      expect(html, contains('max-width: 1024px'));
       expect(html, contains('margin-left: auto'));
       expect(html, contains('margin-right: auto'));
-      expect(html, contains('padding-left: 24.0px'));
+      expect(html, contains('padding-left: 24px'));
       expect(html, contains('<p>Centered</p>'));
     });
 
     test('expanded and fixed-size spacer', () {
       final exp = renderHtml(expanded(flex: 2, child: p('Wide')));
       expect(exp, contains('flex: 2'));
-      expect(exp, contains('min-width: 0'));
+      expect(exp, contains('min-width: 0px'));
 
       final sp = renderHtml(spacer(size: 20));
-      expect(sp, contains('width: 20.0px'));
-      expect(sp, contains('height: 20.0px'));
+      expect(sp, contains('width: 20px'));
+      expect(sp, contains('height: 20px'));
     });
 
     test('divider supports horizontal and vertical axes', () {
       final horiz = renderHtml(divider(spacing: 16));
       expect(horiz, contains('role="separator"'));
-      expect(horiz, contains('border-top: 1.0px solid #d1d5db'));
+      expect(horiz, contains('border-top: 1px solid #d1d5db'));
 
       final vert = renderHtml(divider(axis: Axis.vertical));
       expect(vert, contains('align-self: stretch'));
-      expect(vert, contains('width: 1.0px'));
+      expect(vert, contains('width: 1px'));
     });
 
     test('fragment renders sibling children without wrapper tag', () {
@@ -380,13 +378,13 @@ void main() {
 
       final initialsAvatar = renderHtml(avatar(initials: 'BL', size: 48));
       expect(initialsAvatar, contains('>BL<'));
-      expect(initialsAvatar, contains('border-radius: 24.0px'));
+      expect(initialsAvatar, contains('border-radius: 24px'));
 
       final bar = renderHtml(
         progressBar(value: 75, max: 100, label: 'Build', showPercentage: true),
       );
       expect(bar, contains('role="progressbar"'));
-      expect(bar, contains('width: 75.0%'));
+      expect(bar, contains('width: 75%'));
       expect(bar, contains('>75%<'));
 
       final snippet = renderHtml(
@@ -502,7 +500,7 @@ void main() {
         expect(doc, contains('<link rel="stylesheet" href="./app.css">'));
         expect(doc, contains('<script src="./app.js" defer></script>'));
         expect(doc, contains('<style>'));
-        expect(doc, contains('margin: 0.0px;'));
+        expect(doc, contains('margin: 0px;'));
         expect(doc, contains('<body style="background-color: #ffffff">'));
       },
     );
@@ -651,13 +649,48 @@ void main() {
         'example/hasty_example.dart',
         '--output',
         tmp.path,
-        '--minify',
+        '-mc',
       ]);
       expect(code, 0);
       expect(await File('${tmp.path}/index.html').exists(), isTrue);
       expect(await File('${tmp.path}/markdown-guide.html').exists(), isTrue);
+      expect(await File('${tmp.path}/blog.html').exists(), isTrue);
+      expect(await File('${tmp.path}/blog/release-1-0.html').exists(), isTrue);
+      expect(
+        await File('${tmp.path}/blog/zero-js-architecture.html').exists(),
+        isTrue,
+      );
+      expect(
+        await File('${tmp.path}/blog/upcoming-roadmap-draft.html').exists(),
+        isFalse,
+      );
+      expect(await File('${tmp.path}/404.html').exists(), isTrue);
       expect(await File('${tmp.path}/styles.css').exists(), isTrue);
       expect(await File('${tmp.path}/sitemap.xml').exists(), isTrue);
+      expect(await File('${tmp.path}/rss.xml').exists(), isTrue);
+      expect(await File('${tmp.path}/robots.txt').exists(), isTrue);
+
+      final indexHtml = await File('${tmp.path}/index.html').readAsString();
+      expect(indexHtml, contains('hasty-tabs-arch-tabs'));
+      expect(indexHtml, contains('<svg xmlns="http://www.w3.org/2000/svg"'));
+      expect(indexHtml, contains('type="application/rss+xml"'));
+
+      final guideHtml = await File(
+        '${tmp.path}/markdown-guide.html',
+      ).readAsString();
+      expect(guideHtml, contains('aria-label="Table of contents"'));
+      expect(guideHtml, contains('markdown-alert-note'));
+      expect(guideHtml, contains('task-list-item'));
+
+      final nestedPostHtml = await File(
+        '${tmp.path}/blog/release-1-0.html',
+      ).readAsString();
+      expect(nestedPostHtml, contains('href="../styles.css"'));
+      expect(nestedPostHtml, contains('href="../index.html"'));
+
+      final cssText = await File('${tmp.path}/styles.css').readAsString();
+      expect(cssText, contains('prefers-color-scheme: dark'));
+      expect(cssText, contains('@keyframes pulse-glow'));
     });
   });
 }

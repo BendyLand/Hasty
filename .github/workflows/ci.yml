@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Analyze & Test (${{ matrix.os }}, Dart ${{ matrix.sdk }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        sdk: ['3.8.0', stable]
+        exclude:
+          - os: macos-latest
+            sdk: '3.8.0'
+          - os: windows-latest
+            sdk: '3.8.0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Check formatting
+        if: matrix.sdk == 'stable'
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Run static analysis
+        run: dart analyze --fatal-infos
+
+      - name: Run test suite
+        run: dart test
+
+      - name: Verify Web compilation (pure HTML/CSS/SVG/Markdown core)
+        if: matrix.os == 'ubuntu-latest' && matrix.sdk == 'stable'
+        run: |
+          mkdir -p .dart_tool/web_check
+          printf "import 'package:hasty/hasty.dart';\nvoid main() { print(renderDocument(h1('Web OK'), title: 'Web')); }\n" > .dart_tool/web_check/entry.dart
+          dart compile js --packages=.dart_tool/package_config.json .dart_tool/web_check/entry.dart -o .dart_tool/web_check/out.js
+
+      - name: Verify pub.dev publish dry-run
+        if: matrix.os == 'ubuntu-latest' && matrix.sdk == 'stable'
+        run: dart pub publish --dry-run

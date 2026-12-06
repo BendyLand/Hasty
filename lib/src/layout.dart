@@ -4,14 +4,21 @@ import 'package:hasty/src/style.dart';
 export 'package:hasty/src/style.dart'
     show MainAxisAlignment, CrossAxisAlignment, FlexDirection;
 
-enum Axis { horizontal, vertical }
+/// Primary layout axis (`horizontal` or `vertical`).
+enum Axis {
+  /// Left-to-right horizontal axis.
+  horizontal,
+
+  /// Top-to-bottom vertical axis.
+  vertical,
+}
 
 String? _styleAttr(Style style) {
   final s = style.inlineStyle;
   return s.isEmpty ? null : s;
 }
 
-/// Vertical stack of children — maps to a column flexbox div.
+/// Vertical stack of children — maps to a column flexbox `<div>`.
 Node vStack({
   List<Node>? children,
   Style? style,
@@ -33,7 +40,7 @@ Node vStack({
   );
 }
 
-/// Horizontal stack of children — maps to a row flexbox div.
+/// Horizontal stack of children — maps to a row flexbox `<div>`.
 Node hStack({
   List<Node>? children,
   Style? style,
@@ -56,7 +63,7 @@ Node hStack({
 }
 
 /// Layered stack — children are positioned on top of each other.
-/// The container is position:relative; children should use position:absolute.
+/// The container uses `position: relative`; layer children with `Position.absolute`.
 Node zStack({List<Node>? children, Style? style, String? id, String? classes}) {
   const base = Style(position: Position.relative);
   return Node(
@@ -73,10 +80,10 @@ Node zStack({List<Node>? children, Style? style, String? id, String? classes}) {
 /// that wraps columns automatically without media queries.
 Node grid({
   int? columns,
-  double? minChildWidth,
-  double? gap,
-  double? rowGap,
-  double? columnGap,
+  num? minChildWidth,
+  Object? gap,
+  Object? rowGap,
+  Object? columnGap,
   CrossAxisAlignment? alignItems,
   List<Node>? children,
   Style? style,
@@ -84,7 +91,7 @@ Node grid({
   String? classes,
 }) {
   final templateCols = minChildWidth != null
-      ? 'repeat(auto-fit, minmax(${minChildWidth}px, 1fr))'
+      ? 'repeat(auto-fit, minmax(${formatCssNumber(minChildWidth)}px, 1fr))'
       : (columns != null ? 'repeat($columns, minmax(0, 1fr))' : null);
   final base = Style(
     display: Display.grid,
@@ -105,9 +112,9 @@ Node grid({
 /// Automatically wraps children onto additional lines when space runs out.
 Node wrap({
   List<Node>? children,
-  double? gap,
-  double? rowGap,
-  double? columnGap,
+  Object? gap,
+  Object? rowGap,
+  Object? columnGap,
   MainAxisAlignment alignment = MainAxisAlignment.start,
   CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
   Style? style,
@@ -135,22 +142,20 @@ Node wrap({
 Node container({
   List<Node>? children,
   Node? child,
-  double maxWidth = 960,
-  double? padding,
+  Object maxWidth = 960,
+  Object? padding,
   Style? style,
   String? id,
   String? classes,
 }) {
   final base = Style(
+    width: CssSize.full,
     maxWidth: maxWidth,
     boxSizing: BoxSizing.borderBox,
     paddingLeft: padding,
     paddingRight: padding,
-    custom: const {
-      'width': '100%',
-      'margin-left': 'auto',
-      'margin-right': 'auto',
-    },
+    marginLeft: CssSize.auto,
+    marginRight: CssSize.auto,
   );
   return Node(
     tag: 'div',
@@ -167,7 +172,7 @@ Node expanded({
   String? id,
   String? classes,
 }) {
-  final base = Style(flex: '$flex', custom: const {'min-width': '0'});
+  final base = Style(flex: '$flex', minWidth: 0);
   return Node(
     tag: 'div',
     attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
@@ -176,8 +181,8 @@ Node expanded({
 }
 
 /// Flexible spacer that expands to fill available space in a flex container,
-/// or occupies a fixed [size] in pixels when [size] is provided.
-Node spacer({double? size, int flex = 1}) {
+/// or occupies a fixed [size] when [size] is provided.
+Node spacer({Object? size, int flex = 1}) {
   if (size != null) {
     final s = Style(width: size, height: size, flexShrink: 0);
     return Node(tag: 'div', attrs: {'style': s.inlineStyle});
@@ -186,16 +191,16 @@ Node spacer({double? size, int flex = 1}) {
   return Node(tag: 'div', attrs: {'style': s.inlineStyle});
 }
 
-/// Wraps a single child with padding.
+/// Wraps a single [child] with configurable padding.
 Node padding({
   required Node child,
-  double? all,
-  double? horizontal,
-  double? vertical,
-  double? top,
-  double? right,
-  double? bottom,
-  double? left,
+  Object? all,
+  Object? horizontal,
+  Object? vertical,
+  Object? top,
+  Object? right,
+  Object? bottom,
+  Object? left,
   String? id,
   String? classes,
 }) {
@@ -214,7 +219,7 @@ Node padding({
   );
 }
 
-/// Centers a child both horizontally and vertically using flexbox.
+/// Centers a [child] both horizontally and vertically using flexbox.
 Node center({required Node child, Style? style, String? id, String? classes}) {
   const base = Style(
     display: Display.flex,
@@ -228,21 +233,55 @@ Node center({required Node child, Style? style, String? id, String? classes}) {
   );
 }
 
+/// Constrains [child] to an intrinsic CSS [ratio] (e.g. `16 / 9` or `'16 / 9'`).
+Node aspectRatio({
+  required Object ratio,
+  required Node child,
+  Style? style,
+  String? id,
+  String? classes,
+}) {
+  final ratioStr = ratio is num ? formatCssNumber(ratio) : ratio.toString();
+  final base = Style(aspectRatio: ratioStr, overflow: 'hidden');
+  return Node(
+    tag: 'div',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
+    children: [child],
+  );
+}
+
+/// Wraps [child] in a `position: sticky` container pinned at [top].
+Node sticky({
+  required Node child,
+  Object top = 0,
+  int zIndex = 10,
+  Style? style,
+  String? id,
+  String? classes,
+}) {
+  final base = Style(position: Position.sticky, top: top, zIndex: zIndex);
+  return Node(
+    tag: 'div',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(base.merge(style))},
+    children: [child],
+  );
+}
+
 /// Visual horizontal or vertical separator (inspired by SwiftUI's `Divider`).
 Node divider({
   Axis axis = Axis.horizontal,
   Color color = Colors.lightGray,
-  double thickness = 1,
-  double? spacing,
+  num thickness = 1,
+  Object? spacing,
   Style? style,
   String? classes,
 }) {
   final base = axis == Axis.horizontal
       ? Style(
-          borderTop: '${thickness}px solid $color',
+          width: CssSize.full,
+          borderTop: '${formatCssNumber(thickness)}px solid $color',
           marginTop: spacing,
           marginBottom: spacing,
-          custom: const {'width': '100%'},
         )
       : Style(
           width: thickness,
@@ -261,5 +300,6 @@ Node divider({
   );
 }
 
-/// Groups multiple [children] without emitting a wrapper HTML tag (like SwiftUI's `Group` or React's `Fragment`).
+/// Groups multiple [children] without emitting a wrapper HTML tag
+/// (like SwiftUI's `Group` or React's `Fragment`).
 Node fragment(List<Node> children) => Node.fragment(children);

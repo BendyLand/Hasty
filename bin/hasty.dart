@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:hasty/src/cli.dart';
+import 'package:hasty/cli.dart';
 
 Future<void> main(List<String> args) async {
   final code = await runHastyCli(args);

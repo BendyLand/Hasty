@@ -1,18 +1,59 @@
 import 'package:hasty/src/layout.dart';
+import 'package:hasty/src/markdown.dart';
 import 'package:hasty/src/node.dart';
 import 'package:hasty/src/style.dart';
+import 'package:hasty/src/stylesheet.dart';
 import 'package:hasty/src/tags.dart';
 
-// SECTION: Navigation
+// SECTION: Navigation & Accessibility
 
-/// A link item for use inside [navBar].
-Node navLink({
-  required String label,
-  required String href,
+/// Accessible keyboard skip-navigation link (`<a href="#main">`) placed at the
+/// top of a page shell.
+Node skipLink({
+  String targetId = 'main',
+  String label = 'Skip to main content',
+  String? id,
   String? classes,
   Style? style,
 }) {
-  return a(href: href, content: label, classes: classes, style: style);
+  final normalizedHref = targetId.startsWith('#') ? targetId : '#$targetId';
+  const base = Style(
+    display: Display.inlineBlock,
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 14,
+    paddingRight: 14,
+    backgroundColor: Colors.indigo,
+    color: Colors.white,
+    borderRadius: 6,
+    fontSize: 13,
+    fontWeight: FontWeight.semibold,
+    textDecoration: TextDecoration.none,
+  );
+  return a(
+    href: normalizedHref,
+    content: label,
+    id: id,
+    classes: classes ?? 'skip-link',
+    style: base.merge(style),
+  );
+}
+
+/// A link item for use inside [navBar].
+Node navLink({
+  required Object label,
+  required String href,
+  bool active = false,
+  String? classes,
+  Style? style,
+}) {
+  return a(
+    href: href,
+    content: label,
+    classes: classes,
+    aria: active ? const {'current': 'page'} : const {},
+    style: style,
+  );
 }
 
 /// A horizontal navigation bar containing [navLink] (or other) items.
@@ -21,6 +62,7 @@ Node navBar({
   required List<Node> links,
   String? id,
   String? classes,
+  String ariaLabel = 'Primary',
   Style? style,
 }) {
   const base = Style(
@@ -29,17 +71,24 @@ Node navBar({
     alignItems: CrossAxisAlignment.center,
     gap: 16,
   );
-  return Node(
-    tag: 'nav',
-    attrs: {'id': id, 'class': classes, 'style': base.merge(style).inlineStyle},
+  return nav(
+    id: id,
+    classes: classes,
+    aria: {'label': ariaLabel},
+    style: base.merge(style),
     children: links,
   );
 }
 
 /// A single item inside a [breadcrumb] navigation trail.
 class BreadcrumbItem {
+  /// Visible label text for this crumb.
   final String label;
+
+  /// Optional destination URL (omitted on the current/final page).
   final String? href;
+
+  /// Creates a [BreadcrumbItem].
   const BreadcrumbItem(this.label, {this.href});
 }
 
@@ -80,7 +129,13 @@ Node breadcrumb({
       );
     }
     if (!isLast) {
-      nodes.add(span(separator, style: const Style(color: Colors.gray)));
+      nodes.add(
+        span(
+          separator,
+          aria: const {'hidden': 'true'},
+          style: const Style(color: Colors.gray),
+        ),
+      );
     }
   }
   return nav(
@@ -96,6 +151,281 @@ Node breadcrumb({
   );
 }
 
+// SECTION: Table of Contents & Pagination
+
+/// Accessible `<nav aria-label="Table of contents">` built directly from
+/// [MarkdownHeading] entries returned by [extractHeadings].
+Node tableOfContents(
+  List<MarkdownHeading> headings, {
+  String? title = 'On this page',
+  int minLevel = 2,
+  int maxLevel = 3,
+  String? id,
+  String? classes,
+  Style? style,
+}) {
+  final filtered = headings
+      .where(
+        (h) => h.level >= minLevel && h.level <= maxLevel && h.id.isNotEmpty,
+      )
+      .toList();
+
+  final items = filtered.map((h) {
+    final indentPx = (h.level - minLevel) * 14;
+    return li(
+      a(
+        href: '#${h.id}',
+        content: h.text,
+        style: const Style(
+          color: Colors.darkGray,
+          textDecoration: TextDecoration.none,
+          fontSize: 14,
+        ),
+      ),
+      style: Style(paddingLeft: indentPx > 0 ? indentPx : null),
+    );
+  }).toList();
+
+  return nav(
+    id: id,
+    classes: classes,
+    aria: const {'label': 'Table of contents'},
+    style: const Style(fontSize: 14).merge(style),
+    children: [
+      if (title != null && title.isNotEmpty)
+        strong(
+          title,
+          style: const Style(
+            display: Display.block,
+            fontSize: 12,
+            textTransform: TextTransform.uppercase,
+            letterSpacing: 0.6,
+            color: Colors.gray,
+            marginBottom: 10,
+          ),
+        ),
+      ul(
+        style: const Style(
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+          display: Display.flex,
+          flexDirection: FlexDirection.column,
+          gap: 6,
+        ),
+        children: items,
+      ),
+    ],
+  );
+}
+
+/// Accessible `<nav aria-label="Pagination">` bar for multi-page archives and blogs.
+Node pagination({
+  required int currentPage,
+  required int totalPages,
+  required String Function(int page) hrefBuilder,
+  String previousLabel = '← Previous',
+  String nextLabel = 'Next →',
+  String? id,
+  String? classes,
+  Style? style,
+}) {
+  final clampedTotal = totalPages < 1 ? 1 : totalPages;
+  final clampedCurrent = currentPage.clamp(1, clampedTotal);
+
+  const linkBase = Style(
+    display: Display.inlineBlock,
+    paddingTop: 6,
+    paddingBottom: 6,
+    paddingLeft: 12,
+    paddingRight: 12,
+    borderRadius: 6,
+    fontSize: 14,
+    textDecoration: TextDecoration.none,
+    border: '1px solid #d1d5db',
+    color: Colors.darkGray,
+    backgroundColor: Colors.white,
+  );
+
+  final activeStyle = linkBase.copyWith(
+    backgroundColor: Colors.indigo,
+    color: Colors.white,
+    border: '1px solid ${Colors.indigo}',
+    fontWeight: FontWeight.semibold,
+  );
+
+  final disabledStyle = linkBase.copyWith(
+    color: Colors.gray,
+    opacity: 0.5,
+    cursor: Cursor.notAllowed,
+  );
+
+  final children = <Node>[
+    if (clampedCurrent > 1)
+      a(
+        href: hrefBuilder(clampedCurrent - 1),
+        content: previousLabel,
+        aria: const {'label': 'Previous page'},
+        style: linkBase,
+      )
+    else
+      span(
+        previousLabel,
+        aria: const {'disabled': 'true'},
+        style: disabledStyle,
+      ),
+    for (var page = 1; page <= clampedTotal; page++)
+      a(
+        href: hrefBuilder(page),
+        content: '$page',
+        aria: {
+          'label': 'Page $page',
+          if (page == clampedCurrent) 'current': 'page',
+        },
+        style: page == clampedCurrent ? activeStyle : linkBase,
+      ),
+    if (clampedCurrent < clampedTotal)
+      a(
+        href: hrefBuilder(clampedCurrent + 1),
+        content: nextLabel,
+        aria: const {'label': 'Next page'},
+        style: linkBase,
+      )
+    else
+      span(nextLabel, aria: const {'disabled': 'true'}, style: disabledStyle),
+  ];
+
+  return nav(
+    id: id,
+    classes: classes,
+    aria: const {'label': 'Pagination'},
+    style: const Style(
+      display: Display.flex,
+      flexWrap: FlexWrap.wrap,
+      alignItems: CrossAxisAlignment.center,
+      gap: 8,
+    ).merge(style),
+    children: children,
+  );
+}
+
+// SECTION: Zero-JS CSS Tabs
+
+/// A single tab panel definition inside [tabs].
+class TabItem {
+  /// Tab button label.
+  final String label;
+
+  /// Content rendered when this tab is selected.
+  final Node content;
+
+  /// Optional custom DOM `id` base for this tab.
+  final String? id;
+
+  /// Creates a [TabItem].
+  const TabItem({required this.label, required this.content, this.id});
+}
+
+/// Generates the companion [StyleSheet] rules enabling zero-JavaScript tab
+/// switching for a [tabs] component with matching [groupName].
+StyleSheet tabsStyleSheet({
+  String groupName = 'tabs',
+  int maxTabs = 8,
+  Color accentColor = Colors.indigo,
+}) {
+  final rules = <CssRule>[
+    CssRule(
+      '.hasty-tabs-$groupName',
+      const Style(display: Display.flex, flexWrap: FlexWrap.wrap),
+    ),
+    CssRule(
+      '.hasty-tabs-$groupName > input[type="radio"]',
+      const Style(
+        position: Position.absolute,
+        opacity: 0,
+        pointerEvents: PointerEvents.none,
+      ),
+    ),
+    CssRule(
+      '.hasty-tabs-$groupName > label',
+      Style(
+        paddingTop: 8,
+        paddingBottom: 8,
+        paddingLeft: 16,
+        paddingRight: 16,
+        cursor: Cursor.pointer,
+        fontWeight: FontWeight.medium,
+        color: Colors.gray,
+        borderBottom: '2px solid transparent',
+      ),
+    ),
+    CssRule(
+      '.hasty-tabs-$groupName > input[type="radio"]:checked + label',
+      Style(
+        color: accentColor,
+        fontWeight: FontWeight.semibold,
+        borderBottom: '2px solid $accentColor',
+      ),
+    ),
+    CssRule(
+      '.hasty-tabs-$groupName > .hasty-tab-panel',
+      const Style(
+        display: Display.none,
+        width: CssSize.full,
+        paddingTop: 16,
+        custom: {'order': '99'},
+      ),
+    ),
+    for (var idx = 0; idx < maxTabs; idx++)
+      CssRule(
+        '#$groupName-input-$idx:checked ~ #$groupName-panel-$idx',
+        const Style(display: Display.block),
+      ),
+  ];
+  return StyleSheet(rules: rules);
+}
+
+/// Zero-JavaScript accessible tab group built on native `<input type="radio">`
+/// and `<label>` sibling selectors. Pair with [tabsStyleSheet] in your page
+/// or site [StyleSheet].
+Node tabs({
+  required List<TabItem> items,
+  String groupName = 'tabs',
+  int initialIndex = 0,
+  String? id,
+  String? classes,
+  Style? style,
+}) {
+  final children = <Node>[];
+  for (var i = 0; i < items.length; i++) {
+    final item = items[i];
+    final inputId = item.id ?? '$groupName-input-$i';
+    children.add(
+      input(
+        type: 'radio',
+        name: groupName,
+        id: inputId,
+        checked: i == initialIndex,
+      ),
+    );
+    children.add(label(htmlFor: inputId, content: item.label));
+  }
+  for (var i = 0; i < items.length; i++) {
+    children.add(
+      div(
+        id: '$groupName-panel-$i',
+        classes: 'hasty-tab-panel',
+        role: 'tabpanel',
+        children: [items[i].content],
+      ),
+    );
+  }
+  final combinedClass = classes != null
+      ? 'hasty-tabs-$groupName $classes'
+      : 'hasty-tabs-$groupName';
+  return div(id: id, classes: combinedClass, style: style, children: children);
+}
+
 // SECTION: Card
 
 /// A layout container that wraps [children] in a styled box.
@@ -104,7 +434,7 @@ Node breadcrumb({
 Node card({
   List<Node>? children,
   Style? style,
-  double padding = 16,
+  Object padding = 16,
   Color? backgroundColor,
   String? id,
   String? classes,
@@ -123,11 +453,21 @@ Node card({
 
 // SECTION: Badge
 
-enum BadgeVariant { solid, subtle, outline }
+/// Visual variants for [badge].
+enum BadgeVariant {
+  /// High-emphasis filled pill badge.
+  solid,
+
+  /// Soft translucent tinted pill badge.
+  subtle,
+
+  /// Outlined transparent pill badge.
+  outline,
+}
 
 /// An inline status chip displaying [label] styled with [color] and [variant].
 Node badge(
-  String label, {
+  Object label, {
   required Color color,
   BadgeVariant variant = BadgeVariant.solid,
   String? id,
@@ -173,11 +513,7 @@ Node badge(
       display: Display.inlineBlock,
     ),
   };
-  return Node(
-    tag: 'span',
-    content: label,
-    attrs: {'id': id, 'class': classes, 'style': base.merge(style).inlineStyle},
-  );
+  return span(label, id: id, classes: classes, style: base.merge(style));
 }
 
 // SECTION: StatCard
@@ -185,9 +521,9 @@ Node badge(
 /// A compound card displaying an [icon], a large [value] string, and a
 /// [label] caption on a coloured background. Uses [card] internally.
 Node statCard({
-  required String icon,
-  required String value,
-  required String label,
+  required Object icon,
+  required Object value,
+  required Object label,
   required Color color,
   String? id,
   String? classes,
@@ -232,7 +568,20 @@ Node statCard({
 
 // SECTION: Alert / Callout
 
-enum AlertVariant { info, success, warning, error }
+/// Contextual semantic tone for [alert].
+enum AlertVariant {
+  /// Informational blue banner.
+  info,
+
+  /// Positive green confirmation banner.
+  success,
+
+  /// Caution amber warning banner.
+  warning,
+
+  /// Critical red error banner.
+  error,
+}
 
 (Color, String) _alertDefaults(AlertVariant variant) => switch (variant) {
   AlertVariant.info => (Colors.blue, 'ℹ️'),
@@ -242,9 +591,10 @@ enum AlertVariant { info, success, warning, error }
 };
 
 /// Contextual callout banner for informational, success, warning, or error messages.
+/// [message] and [title] may be plain `String`s, single [Node]s, or `List<Node>`s.
 Node alert(
-  String message, {
-  String? title,
+  Object message, {
+  Object? title,
   AlertVariant variant = AlertVariant.info,
   String? icon,
   String? id,
@@ -270,7 +620,11 @@ Node alert(
         crossAxisAlignment: CrossAxisAlignment.start,
         style: const Style(gap: 12),
         children: [
-          span(resolvedIcon, style: const Style(fontSize: 18)),
+          span(
+            resolvedIcon,
+            aria: const {'hidden': 'true'},
+            style: const Style(fontSize: 18),
+          ),
           vStack(
             style: const Style(gap: 4, flex: '1'),
             children: [
@@ -295,7 +649,7 @@ Node alert(
 
 /// A collapsible item built on native HTML `<details>` and `<summary>` (zero JS required).
 Node accordionItem({
-  required String title,
+  required Object title,
   required List<Node> children,
   bool open = false,
   String? id,
@@ -332,7 +686,7 @@ Node accordionItem({
 /// Vertical stack of [accordionItem]s with consistent spacing.
 Node accordion({
   required List<Node> items,
-  double gap = 8,
+  Object gap = 8,
   String? id,
   String? classes,
   Style? style,
@@ -350,9 +704,9 @@ Node accordion({
 /// Prominent page hero banner with optional [eyebrow] badge, [title],
 /// [subtitle], and call-to-action [actions].
 Node heroSection({
-  required String title,
-  String? subtitle,
-  String? eyebrow,
+  required Object title,
+  Object? subtitle,
+  Object? eyebrow,
   Color accentColor = Colors.indigo,
   List<Node>? actions,
   CrossAxisAlignment alignment = CrossAxisAlignment.center,
@@ -474,15 +828,15 @@ Node progressBar({
   String? classes,
   Style? style,
 }) {
-  final pct = max <= 0 ? 0.0 : ((value / max) * 100).clamp(0.0, 100.0);
-  final pctRounded = pct.round();
+  final pctValue = max <= 0 ? 0.0 : ((value / max) * 100).clamp(0.0, 100.0);
+  final pctRounded = pctValue.round();
 
   final barTrack = div(
     role: 'progressbar',
     aria: {
-      'valuenow': value.toString(),
+      'valuenow': formatCssNumber(value),
       'valuemin': '0',
-      'valuemax': max.toString(),
+      'valuemax': formatCssNumber(max),
       'label': ?label,
     },
     style: Style(
@@ -492,12 +846,13 @@ Node progressBar({
       overflow: 'hidden',
     ),
     children: [
-      Node(
-        tag: 'div',
-        attrs: {
-          'style':
-              'width: $pct%; height: 100%; background-color: $color; border-radius: ${height / 2}px',
-        },
+      div(
+        style: Style(
+          width: CssSize.pct(pctValue),
+          height: CssSize.full,
+          backgroundColor: color,
+          borderRadius: height / 2,
+        ),
       ),
     ],
   );
@@ -591,6 +946,101 @@ Node codeBlock(
           children: [span(headerLabel)],
         ),
       preNode,
+    ],
+  );
+}
+
+// SECTION: Site Footer
+
+/// A single link column inside [siteFooter].
+class FooterColumn {
+  /// Column group heading.
+  final String heading;
+
+  /// Navigation links displayed vertically under [heading].
+  final List<Node> links;
+
+  /// Creates a [FooterColumn].
+  const FooterColumn({required this.heading, required this.links});
+}
+
+/// Multi-column responsive static-site footer component.
+Node siteFooter({
+  Node? brand,
+  Object? description,
+  List<FooterColumn> columns = const [],
+  Object? copyright,
+  double maxWidth = 980,
+  String? id,
+  String? classes,
+  Style? style,
+}) {
+  return footer(
+    id: id,
+    classes: classes,
+    style: Style(
+      borderTop: '1px solid ${Colors.lightGray}',
+      backgroundColor: Colors.white,
+      paddingTop: 40,
+      paddingBottom: 32,
+    ).merge(style),
+    children: [
+      container(
+        maxWidth: maxWidth,
+        padding: 24,
+        child: vStack(
+          style: const Style(gap: 28),
+          children: [
+            if (brand != null || description != null || columns.isNotEmpty)
+              grid(
+                minChildWidth: 180,
+                gap: 24,
+                alignItems: CrossAxisAlignment.start,
+                children: [
+                  if (brand != null || description != null)
+                    vStack(
+                      style: const Style(gap: 8),
+                      children: [
+                        ?brand,
+                        if (description != null)
+                          p(
+                            description,
+                            style: const Style(
+                              fontSize: 14,
+                              color: Colors.gray,
+                              margin: 0,
+                            ),
+                          ),
+                      ],
+                    ),
+                  for (final col in columns)
+                    vStack(
+                      style: const Style(gap: 8),
+                      children: [
+                        strong(
+                          col.heading,
+                          style: const Style(
+                            fontSize: 13,
+                            color: Colors.slate,
+                            textTransform: TextTransform.uppercase,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        ...col.links,
+                      ],
+                    ),
+                ],
+              ),
+            if (copyright != null) ...[
+              divider(),
+              p(
+                copyright,
+                style: const Style(fontSize: 13, color: Colors.gray, margin: 0),
+              ),
+            ],
+          ],
+        ),
+      ),
     ],
   );
 }

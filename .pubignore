@@ -2,14 +2,16 @@
 build/
 *.exe
 
-# Dart tooling
+# Dart tooling & CI
 .dart_tool/
+.github/
 pubspec.lock
 
-# Development scripts
+# Development & planning notes
 fmt.sh
 lashfile
 summary.txt
 main
+plan.txt
 review_notes.md
 sample_site.*

@@ -1,3 +1,35 @@
+## 1.0.0
+
+### Multi-Platform Core & Architecture
+- Decoupled pure in-memory HTML, CSS, SVG, Markdown, Sitemap, and RSS rendering (`renderHtml`, `renderDocument`, `renderSitemap`, `renderRssFeed`, `renderRobotsTxt`) from `dart:io` filesystem emitters using conditional exports, unlocking Web and Wasm compatibility alongside Native VM
+- Added dedicated `package:hasty/cli.dart` entrypoint for CLI runner and static server integration
+
+### Static Site Generator (`emitSite` & Content Collections)
+- Added `parseMarkdownDocument` and `parseFrontmatter` — zero-dependency YAML frontmatter parser with typed metadata (`title`, `description`, `date`, `tags`, `draft`, `slug`, `author`, `layout`), `<!-- more -->` excerpts, word counts, and reading-time estimates
+- Added `loadMarkdownFile`, `loadMarkdownDirectory` (with automatic date sorting and draft filtering), and `SitePage.fromMarkdown`
+- Added `extractHeadings` (`MarkdownHeading`) and optional `headingAnchors: true` on `markdown()`
+- Added `SiteContext` (`layoutWithContext`) with depth-aware `urlFor()`, `asset()`, and `isActive()` helpers for nested routes
+- Extended `emitSite` with `assetsDir` recursive static file copying, `clean: true` pre-build directory cleanup, `notFoundPage` (`404.html` preservation under `prettyUrls`), automatic `<link rel="canonical">` and `og:url` metadata, `SitemapChangeFreq` / `lastModified` / `priority` / `excludeFromSitemap` on `SitePage`, `RssFeed` (`rss.xml`), and `RobotsConfig` (`robots.txt`)
+
+### Styling, Units & Dark Mode
+- Added `CssSize` and unit helpers (`px`, `pct`, `rem`, `emSize`, `vh`, `vw`, `dvh`, `ch`, `cssCalc`, `CssSize.auto`, `CssSize.full`, `CssSize.fitContent`) accepted across all `Style` dimension fields
+- Added `darkVariables` (emitting `@media (prefers-color-scheme: dark)` and `[data-theme="dark"]`), `Keyframes` (`@keyframes`), `FontFace` (`@font-face`), and `+` operator to `StyleSheet`
+- Added `aspectRatio`, `backdropFilter`, `pointerEvents`, `userSelect`, `scrollMarginTop`, `outline`, `outlineOffset`, `textOverflow`, `wordBreak`, `animation`, and value equality (`==` / `hashCode`) to `Style`
+- Added `aspectRatio`, `sticky`, and `visuallyHidden` layout/accessibility helpers
+- Improved CSS numeric formatting (`16px` instead of `16.0px`) and fixed shorthand-over-longhand `Style.copyWith` overrides (`padding`, `margin`, `border`, `overflow`, `gap`)
+
+### GFM Markdown, Typed SVG & Components
+- Added GitHub-Flavored Markdown pipe tables (with column alignment), nested `<ul>`/`<ol>` indentation, task lists (`- [x]`), `<https://...>` and `<email>` autolinks, quoted link/image `title` attributes, and `> [!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]` alert callouts
+- Hardened `markdown()` URL sanitization to block `javascript:`, `vbscript:`, and unsafe `data:` schemes by default
+- Added typed inline `<svg>` builders (`svg`, `svgPath`, `circle`, `rect`, `line`, `polyline`, `polygon`, `g`, `defs`, `svgUse`, `svgTitle`, `linearGradient`, `stop`)
+- Added `tableOfContents`, `pagination`, zero-JS `tabs` + `tabsStyleSheet`, `skipLink`, and `siteFooter` components, and unified `Object` (`String | Node | List<Node>`) content support across tags and components
+
+### CLI & Developer Experience
+- Added `hasty dev <target.dart>` with automatic file watching, debounced rebuilds, and in-memory SSE live browser reload (`/__hasty_reload`)
+- Added `hasty init [dir] [--template minimal|blog|docs]` project scaffolder
+- Enhanced `Parser` with positional arguments (`allowPositional`), `--no-<flag>` boolean negation, `-abc` short-flag clustering, `required: true`, `multiple: true`, and strict flag-vs-value disambiguation
+- Fixed `hasty serve --host` argument parsing and added custom `404.html` serving support
+
 ## 0.0.4
 
 ### Layout

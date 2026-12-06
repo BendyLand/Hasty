@@ -9,9 +9,9 @@ void main() {
   group('Style.inlineStyle', () {
     test('gap properties', () {
       final s = Style(gap: 16, rowGap: 8, columnGap: 4);
-      expect(s.inlineStyle, contains('gap: 16.0px'));
-      expect(s.inlineStyle, contains('row-gap: 8.0px'));
-      expect(s.inlineStyle, contains('column-gap: 4.0px'));
+      expect(s.inlineStyle, contains('gap: 16px'));
+      expect(s.inlineStyle, contains('row-gap: 8px'));
+      expect(s.inlineStyle, contains('column-gap: 4px'));
     });
 
     test('position and offsets', () {
@@ -23,10 +23,10 @@ void main() {
         left: 30,
       );
       expect(s.inlineStyle, contains('position: absolute'));
-      expect(s.inlineStyle, contains('top: 0.0px'));
-      expect(s.inlineStyle, contains('right: 10.0px'));
-      expect(s.inlineStyle, contains('bottom: 20.0px'));
-      expect(s.inlineStyle, contains('left: 30.0px'));
+      expect(s.inlineStyle, contains('top: 0px'));
+      expect(s.inlineStyle, contains('right: 10px'));
+      expect(s.inlineStyle, contains('bottom: 20px'));
+      expect(s.inlineStyle, contains('left: 30px'));
     });
 
     test('position enum values', () {
@@ -298,7 +298,7 @@ void main() {
 
     test('floating variant sets rounded corners and blue border', () {
       final html = renderHtml(button('Float', variant: ButtonVariant.floating));
-      expect(html, contains('border-radius: 24.0px'));
+      expect(html, contains('border-radius: 24px'));
       expect(html, contains('color: #3b82f6'));
     });
 
@@ -311,7 +311,7 @@ void main() {
         ),
       );
       expect(html, contains('background-color: #3b82f6'));
-      expect(html, contains('width: 200.0px'));
+      expect(html, contains('width: 200px'));
     });
 
     test('no variant renders without variant-specific styles', () {
@@ -540,7 +540,7 @@ void main() {
 
     test('extra Style properties are merged in', () {
       final html = renderHtml(vStack(style: Style(gap: 16)));
-      expect(html, contains('gap: 16.0px'));
+      expect(html, contains('gap: 16px'));
       expect(html, contains('display: flex'));
     });
 
@@ -577,7 +577,7 @@ void main() {
 
     test('extra Style properties are merged in', () {
       final html = renderHtml(hStack(style: Style(gap: 8)));
-      expect(html, contains('gap: 8.0px'));
+      expect(html, contains('gap: 8px'));
       expect(html, contains('flex-direction: row'));
     });
   });
@@ -591,7 +591,7 @@ void main() {
     test('extra Style properties are merged in', () {
       final html = renderHtml(zStack(style: Style(width: 200)));
       expect(html, contains('position: relative'));
-      expect(html, contains('width: 200.0px'));
+      expect(html, contains('width: 200px'));
     });
 
     test('id and classes are rendered', () {
@@ -617,29 +617,29 @@ void main() {
   group('padding widget', () {
     test('all sets uniform padding', () {
       final html = renderHtml(padding(child: p('x'), all: 16));
-      expect(html, contains('padding: 16.0px'));
+      expect(html, contains('padding: 16px'));
     });
 
     test('horizontal sets left and right padding', () {
       final html = renderHtml(padding(child: p('x'), horizontal: 12));
-      expect(html, contains('padding-left: 12.0px'));
-      expect(html, contains('padding-right: 12.0px'));
+      expect(html, contains('padding-left: 12px'));
+      expect(html, contains('padding-right: 12px'));
     });
 
     test('vertical sets top and bottom padding', () {
       final html = renderHtml(padding(child: p('x'), vertical: 8));
-      expect(html, contains('padding-top: 8.0px'));
-      expect(html, contains('padding-bottom: 8.0px'));
+      expect(html, contains('padding-top: 8px'));
+      expect(html, contains('padding-bottom: 8px'));
     });
 
     test('individual sides', () {
       final html = renderHtml(
         padding(child: p('x'), top: 1, right: 2, bottom: 3, left: 4),
       );
-      expect(html, contains('padding-top: 1.0px'));
-      expect(html, contains('padding-right: 2.0px'));
-      expect(html, contains('padding-bottom: 3.0px'));
-      expect(html, contains('padding-left: 4.0px'));
+      expect(html, contains('padding-top: 1px'));
+      expect(html, contains('padding-right: 2px'));
+      expect(html, contains('padding-bottom: 3px'));
+      expect(html, contains('padding-left: 4px'));
     });
 
     test('wraps the child', () {
@@ -663,7 +663,7 @@ void main() {
 
     test('extra Style properties are merged in', () {
       final html = renderHtml(center(child: p('x'), style: Style(height: 100)));
-      expect(html, contains('height: 100.0px'));
+      expect(html, contains('height: 100px'));
       expect(html, contains('justify-content: center'));
     });
   });
@@ -752,13 +752,13 @@ void main() {
 
     test('applies default padding and border-radius', () {
       final html = renderHtml(card());
-      expect(html, contains('padding: 16.0px'));
-      expect(html, contains('border-radius: 8.0px'));
+      expect(html, contains('padding: 16px'));
+      expect(html, contains('border-radius: 8px'));
     });
 
     test('custom padding is applied', () {
       final html = renderHtml(card(padding: 24));
-      expect(html, contains('padding: 24.0px'));
+      expect(html, contains('padding: 24px'));
     });
 
     test('backgroundColor is applied', () {
@@ -768,8 +768,8 @@ void main() {
 
     test('extra style is merged in', () {
       final html = renderHtml(card(style: Style(maxWidth: 400)));
-      expect(html, contains('max-width: 400.0px'));
-      expect(html, contains('padding: 16.0px'));
+      expect(html, contains('max-width: 400px'));
+      expect(html, contains('padding: 16px'));
     });
 
     test('renders children', () {
@@ -816,7 +816,7 @@ void main() {
       final html = renderHtml(
         badge('VIP', color: Colors.purple, style: Style(fontSize: 14)),
       );
-      expect(html, contains('font-size: 14.0px'));
+      expect(html, contains('font-size: 14px'));
       expect(html, contains('background-color: #a855f7'));
     });
   });
@@ -869,8 +869,8 @@ void main() {
       final html = renderHtml(
         statCard(icon: '★', value: '5', label: 'Stars', color: Colors.yellow),
       );
-      expect(html, contains('padding: 16.0px'));
-      expect(html, contains('border-radius: 8.0px'));
+      expect(html, contains('padding: 16px'));
+      expect(html, contains('border-radius: 8px'));
     });
 
     test('id and classes are forwarded to the card', () {

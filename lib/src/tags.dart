@@ -27,8 +27,10 @@ Map<String, String?> _extraAttrs({
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
   String? role,
+  String? title,
 }) => {
   'role': ?role,
+  'title': ?title,
   for (final e in data.entries) 'data-${e.key}': e.value,
   for (final e in aria.entries) 'aria-${e.key}': e.value,
 };
@@ -41,7 +43,51 @@ Node txt(String content) => Node.text(content);
 /// An HTML comment (`<!-- ... -->`).
 Node comment(String text) => Node.comment(text);
 
-enum TextKind { h1, h2, h3, h4, h5, h6, body, caption, label }
+/// Visually hides [content] while keeping it accessible to screen readers (`sr-only`).
+Node visuallyHidden(Object content, {String? id, String? classes}) {
+  const srOnlyStyle = Style(
+    position: Position.absolute,
+    width: 1,
+    height: 1,
+    padding: 0,
+    margin: -1,
+    overflow: 'hidden',
+    whiteSpace: WhiteSpace.nowrap,
+    borderWidth: 0,
+    custom: {'clip': 'rect(0, 0, 0, 0)'},
+  );
+  return span(content, id: id, classes: classes, style: srOnlyStyle);
+}
+
+/// Semantic text tag presets for [text].
+enum TextKind {
+  /// Level-1 heading (`<h1>`).
+  h1,
+
+  /// Level-2 heading (`<h2>`).
+  h2,
+
+  /// Level-3 heading (`<h3>`).
+  h3,
+
+  /// Level-4 heading (`<h4>`).
+  h4,
+
+  /// Level-5 heading (`<h5>`).
+  h5,
+
+  /// Level-6 heading (`<h6>`).
+  h6,
+
+  /// Body paragraph (`<p>`).
+  body,
+
+  /// Small caption (`<small>`).
+  caption,
+
+  /// Form label (`<label>`).
+  label,
+}
 
 String _textTag(TextKind kind) => switch (kind) {
   TextKind.h1 => 'h1',
@@ -57,15 +103,19 @@ String _textTag(TextKind kind) => switch (kind) {
 
 Node _contentNode(
   String tag,
-  Object content, {
+  Object? content, {
+  List<Node>? children,
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String?> extra = const {},
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
+  List<String>? boolAttrs,
 }) {
-  final (str, kids) = _resolveContent(content);
+  final (str, kids) = _resolveContent(content, children);
   return Node(
     tag: tag,
     content: str,
@@ -75,12 +125,13 @@ Node _contentNode(
       'class': classes,
       'style': _styleAttr(style),
       ...extra,
-      ..._extraAttrs(data: data, aria: aria),
+      ..._extraAttrs(data: data, aria: aria, role: role, title: title),
     },
+    boolAttrs: boolAttrs,
   );
 }
 
-/// A text element. Use [kind] to pick the semantic tag (default: body → `<p>`).
+/// A text element. Use [kind] to pick the semantic tag (default: [TextKind.body] → `<p>`).
 /// [content] may be a `String`, a single [Node], or a `List<Node>`.
 Node text(
   Object content, {
@@ -88,6 +139,8 @@ Node text(
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
 }) {
@@ -97,6 +150,8 @@ Node text(
     id: id,
     style: style,
     classes: classes,
+    role: role,
+    title: title,
     data: data,
     aria: aria,
   );
@@ -104,94 +159,136 @@ Node text(
 
 // SECTION: Headings
 
+/// Level-1 heading (`<h1>`). Accepts a `String`, [Node], or `List<Node>`.
 Node h1(
   Object content, {
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => text(
   content,
   kind: TextKind.h1,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
+/// Level-2 heading (`<h2>`). Accepts a `String`, [Node], or `List<Node>`.
 Node h2(
   Object content, {
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => text(
   content,
   kind: TextKind.h2,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
+/// Level-3 heading (`<h3>`). Accepts a `String`, [Node], or `List<Node>`.
 Node h3(
   Object content, {
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => text(
   content,
   kind: TextKind.h3,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
+/// Level-4 heading (`<h4>`). Accepts a `String`, [Node], or `List<Node>`.
 Node h4(
   Object content, {
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => text(
   content,
   kind: TextKind.h4,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
+/// Level-5 heading (`<h5>`). Accepts a `String`, [Node], or `List<Node>`.
 Node h5(
   Object content, {
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => text(
   content,
   kind: TextKind.h5,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
+/// Level-6 heading (`<h6>`). Accepts a `String`, [Node], or `List<Node>`.
 Node h6(
   Object content, {
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => text(
   content,
   kind: TextKind.h6,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
 // SECTION: Inline & Prose Text
@@ -202,14 +299,20 @@ Node p(
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => _contentNode(
   'p',
   content,
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
+  aria: aria,
 );
 
 /// An inline `<span>`. Accepts a `String`, [Node], or `List<Node>`.
@@ -218,6 +321,8 @@ Node span(
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  String? title,
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
 }) => _contentNode(
@@ -226,17 +331,43 @@ Node span(
   id: id,
   style: style,
   classes: classes,
+  role: role,
+  title: title,
   data: data,
   aria: aria,
 );
 
 /// Bold text (`<strong>`).
-Node strong(Object content, {String? id, Style? style, String? classes}) =>
-    _contentNode('strong', content, id: id, style: style, classes: classes);
+Node strong(
+  Object content, {
+  String? id,
+  Style? style,
+  String? classes,
+  Map<String, String> data = const {},
+}) => _contentNode(
+  'strong',
+  content,
+  id: id,
+  style: style,
+  classes: classes,
+  data: data,
+);
 
 /// Italic / emphasized text (`<em>`).
-Node em(Object content, {String? id, Style? style, String? classes}) =>
-    _contentNode('em', content, id: id, style: style, classes: classes);
+Node em(
+  Object content, {
+  String? id,
+  Style? style,
+  String? classes,
+  Map<String, String> data = const {},
+}) => _contentNode(
+  'em',
+  content,
+  id: id,
+  style: style,
+  classes: classes,
+  data: data,
+);
 
 /// Fine print / side-comment text (`<small>`).
 Node small(Object content, {String? id, Style? style, String? classes}) =>
@@ -287,7 +418,7 @@ Node abbr(
   id: id,
   style: style,
   classes: classes,
-  extra: {'title': title},
+  title: title,
 );
 
 /// Machine-readable date/time (`<time>`).
@@ -313,13 +444,19 @@ Node blockquote(
   String? id,
   Style? style,
   String? classes,
+  String? role,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => _contentNode(
   'blockquote',
   content,
   id: id,
   style: style,
   classes: classes,
+  role: role,
   extra: {'cite': cite},
+  data: data,
+  aria: aria,
 );
 
 // SECTION: Containers & Semantic Structure
@@ -331,6 +468,7 @@ Node _containerNode(
   List<Node>? children,
   Style? style,
   String? role,
+  String? title,
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
 }) {
@@ -340,7 +478,7 @@ Node _containerNode(
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data, aria: aria, role: role),
+      ..._extraAttrs(data: data, aria: aria, role: role, title: title),
     },
     children: children,
   );
@@ -353,6 +491,7 @@ Node div({
   List<Node>? children,
   Style? style,
   String? role,
+  String? title,
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
 }) => _containerNode(
@@ -362,6 +501,7 @@ Node div({
   children: children,
   style: style,
   role: role,
+  title: title,
   data: data,
   aria: aria,
 );
@@ -373,6 +513,7 @@ Node section({
   List<Node>? children,
   Style? style,
   String? role,
+  String? title,
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
 }) => _containerNode(
@@ -382,6 +523,7 @@ Node section({
   children: children,
   style: style,
   role: role,
+  title: title,
   data: data,
   aria: aria,
 );
@@ -512,33 +654,68 @@ Node figure({
   String? classes,
   List<Node>? children,
   Style? style,
+  String? role,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) => _containerNode(
   'figure',
   id: id,
   classes: classes,
   children: children,
   style: style,
+  role: role,
+  data: data,
+  aria: aria,
 );
 
 /// Caption for a [figure] (`<figcaption>`).
-Node figcaption(Object content, {String? id, String? classes, Style? style}) =>
-    _contentNode('figcaption', content, id: id, classes: classes, style: style);
+Node figcaption(
+  Object content, {
+  String? id,
+  String? classes,
+  Style? style,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) => _contentNode(
+  'figcaption',
+  content,
+  id: id,
+  classes: classes,
+  style: style,
+  data: data,
+  aria: aria,
+);
 
 // SECTION: Disclosure & Dialog
 
 /// Summary heading inside a [details] element (`<summary>`).
-Node summary(Object content, {String? id, String? classes, Style? style}) =>
-    _contentNode('summary', content, id: id, classes: classes, style: style);
+Node summary(
+  Object content, {
+  String? id,
+  String? classes,
+  Style? style,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) => _contentNode(
+  'summary',
+  content,
+  id: id,
+  classes: classes,
+  style: style,
+  data: data,
+  aria: aria,
+);
 
 /// Native collapsible disclosure widget (`<details>`).
 Node details({
-  String? summaryText,
+  Object? summaryText,
   List<Node>? children,
   bool open = false,
   String? id,
   String? classes,
   Style? style,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   final allChildren = <Node>[
     if (summaryText != null) summary(summaryText),
@@ -550,7 +727,7 @@ Node details({
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data),
+      ..._extraAttrs(data: data, aria: aria),
     },
     children: allChildren,
     boolAttrs: [if (open) 'open'],
@@ -588,7 +765,9 @@ Node ul({
   String? id,
   String? classes,
   Style? style,
+  String? role,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   return Node(
     tag: 'ul',
@@ -596,7 +775,7 @@ Node ul({
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data),
+      ..._extraAttrs(data: data, aria: aria, role: role),
     },
     children: children,
   );
@@ -610,7 +789,9 @@ Node ol({
   String? id,
   String? classes,
   Style? style,
+  String? role,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   return Node(
     tag: 'ol',
@@ -619,7 +800,7 @@ Node ol({
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data),
+      ..._extraAttrs(data: data, aria: aria, role: role),
     },
     children: children,
     boolAttrs: [if (reversed) 'reversed'],
@@ -633,7 +814,9 @@ Node li(
   String? id,
   Style? style,
   String? classes,
+  String? role,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   return _contentNode(
     'li',
@@ -641,32 +824,89 @@ Node li(
     id: id,
     style: style,
     classes: classes,
+    role: role,
     extra: {'value': value?.toString()},
     data: data,
+    aria: aria,
   );
 }
 
 /// A description list (`<dl>`) for key-value / term-definition pairs.
-Node dl({String? id, String? classes, Style? style, List<Node>? children}) =>
-    _containerNode(
-      'dl',
-      id: id,
-      classes: classes,
-      style: style,
-      children: children,
-    );
+Node dl({
+  String? id,
+  String? classes,
+  Style? style,
+  List<Node>? children,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) => _containerNode(
+  'dl',
+  id: id,
+  classes: classes,
+  style: style,
+  children: children,
+  data: data,
+  aria: aria,
+);
 
 /// A description term (`<dt>`) inside a [dl].
-Node dt(Object content, {String? id, String? classes, Style? style}) =>
-    _contentNode('dt', content, id: id, classes: classes, style: style);
+Node dt(
+  Object content, {
+  String? id,
+  String? classes,
+  Style? style,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) => _contentNode(
+  'dt',
+  content,
+  id: id,
+  classes: classes,
+  style: style,
+  data: data,
+  aria: aria,
+);
 
 /// A description definition (`<dd>`) inside a [dl].
-Node dd(Object content, {String? id, String? classes, Style? style}) =>
-    _contentNode('dd', content, id: id, classes: classes, style: style);
+Node dd(
+  Object content, {
+  String? id,
+  String? classes,
+  Style? style,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) => _contentNode(
+  'dd',
+  content,
+  id: id,
+  classes: classes,
+  style: style,
+  data: data,
+  aria: aria,
+);
 
 // SECTION: Interactive
 
-enum ButtonVariant { primary, secondary, floating, outline, danger, ghost }
+/// Opinionated visual presets for [button].
+enum ButtonVariant {
+  /// Solid blue call-to-action button.
+  primary,
+
+  /// Neutral light-gray secondary button.
+  secondary,
+
+  /// Pill-shaped bordered white button.
+  floating,
+
+  /// Transparent button with blue outline.
+  outline,
+
+  /// Destructive solid red button.
+  danger,
+
+  /// Subtle borderless button.
+  ghost,
+}
 
 Style _buttonVariantStyle(ButtonVariant v) => switch (v) {
   ButtonVariant.primary => const Style(
@@ -712,34 +952,35 @@ Style _buttonVariantStyle(ButtonVariant v) => switch (v) {
   ),
 };
 
-/// An anchor link (`<a>`). Supply [content] for plain text or [children] for rich nodes.
+/// An anchor link (`<a>`). Supply [content] (`String`, [Node], or `List<Node>`)
+/// or [children] for rich nodes.
 Node a({
   required String href,
-  String? content,
+  Object? content,
   List<Node>? children,
   String? id,
   String? classes,
   String? target,
   String? rel,
   String? download,
+  String? title,
+  String? role,
   Style? style,
   Map<String, String> data = const {},
   Map<String, String> aria = const {},
 }) {
-  return Node(
-    tag: 'a',
-    content: content,
+  return _contentNode(
+    'a',
+    content,
     children: children,
-    attrs: {
-      'href': href,
-      'id': id,
-      'class': classes,
-      'target': target,
-      'rel': rel,
-      'download': download,
-      'style': _styleAttr(style),
-      ..._extraAttrs(data: data, aria: aria),
-    },
+    id: id,
+    classes: classes,
+    style: style,
+    role: role,
+    title: title,
+    extra: {'href': href, 'target': target, 'rel': rel, 'download': download},
+    data: data,
+    aria: aria,
   );
 }
 
@@ -750,6 +991,8 @@ Node button(
   String? id,
   String? type,
   String? classes,
+  String? title,
+  String? role,
   Style? style,
   ButtonVariant? variant,
   bool disabled = false,
@@ -758,18 +1001,17 @@ Node button(
 }) {
   final variantStyle = variant != null ? _buttonVariantStyle(variant) : null;
   final mergedStyle = variantStyle != null ? variantStyle.merge(style) : style;
-  final (str, kids) = _resolveContent(label);
-  return Node(
-    tag: 'button',
-    content: str,
-    children: kids,
-    attrs: {
-      'type': type ?? 'button',
-      'id': id,
-      'class': classes,
-      'style': _styleAttr(mergedStyle),
-      ..._extraAttrs(data: data, aria: aria),
-    },
+  return _contentNode(
+    'button',
+    label,
+    id: id,
+    classes: classes,
+    style: mergedStyle,
+    role: role,
+    title: title,
+    extra: {'type': type ?? 'button'},
+    data: data,
+    aria: aria,
     boolAttrs: [if (disabled) 'disabled'],
   );
 }
@@ -783,10 +1025,14 @@ Node img({
   int? width,
   int? height,
   String? loading,
+  String? srcset,
+  String? sizes,
+  String? title,
   String? id,
   String? classes,
   Style? style,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   return Node(
     tag: 'img',
@@ -796,10 +1042,12 @@ Node img({
       'width': width?.toString(),
       'height': height?.toString(),
       'loading': loading,
+      'srcset': srcset,
+      'sizes': sizes,
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data),
+      ..._extraAttrs(data: data, aria: aria, title: title),
     },
   );
 }
@@ -873,10 +1121,17 @@ Node source({
   String? type,
   String? media,
   String? srcset,
+  String? sizes,
 }) {
   return Node(
     tag: 'source',
-    attrs: {'src': src, 'type': type, 'media': media, 'srcset': srcset},
+    attrs: {
+      'src': src,
+      'type': type,
+      'media': media,
+      'srcset': srcset,
+      'sizes': sizes,
+    },
   );
 }
 
@@ -935,8 +1190,8 @@ Node progress({
   return Node(
     tag: 'progress',
     attrs: {
-      'value': value?.toString(),
-      'max': max?.toString(),
+      'value': value != null ? formatCssNumber(value) : null,
+      'max': max != null ? formatCssNumber(max) : null,
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
@@ -959,12 +1214,12 @@ Node meter({
   return Node(
     tag: 'meter',
     attrs: {
-      'value': value.toString(),
-      'min': min?.toString(),
-      'max': max?.toString(),
-      'low': low?.toString(),
-      'high': high?.toString(),
-      'optimum': optimum?.toString(),
+      'value': formatCssNumber(value),
+      'min': min != null ? formatCssNumber(min) : null,
+      'max': max != null ? formatCssNumber(max) : null,
+      'low': low != null ? formatCssNumber(low) : null,
+      'high': high != null ? formatCssNumber(high) : null,
+      'optimum': optimum != null ? formatCssNumber(optimum) : null,
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
@@ -973,8 +1228,11 @@ Node meter({
 }
 
 /// A horizontal rule (`<hr>`).
-Node hr({Style? style, String? classes}) {
-  return Node(tag: 'hr', attrs: {'class': classes, 'style': _styleAttr(style)});
+Node hr({Style? style, String? id, String? classes}) {
+  return Node(
+    tag: 'hr',
+    attrs: {'id': id, 'class': classes, 'style': _styleAttr(style)},
+  );
 }
 
 /// A line break (`<br>`).
@@ -1015,6 +1273,7 @@ Node linkTag({
   String? type,
   String? media,
   String? sizes,
+  String? title,
   bool crossorigin = false,
 }) {
   return Node(
@@ -1025,6 +1284,7 @@ Node linkTag({
       'type': type,
       'media': media,
       'sizes': sizes,
+      'title': title,
     },
     boolAttrs: [if (crossorigin) 'crossorigin'],
   );
@@ -1064,6 +1324,7 @@ Node form({
   Style? style,
   List<Node>? children,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   return Node(
     tag: 'form',
@@ -1074,14 +1335,14 @@ Node form({
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data),
+      ..._extraAttrs(data: data, aria: aria),
     },
     children: children,
   );
 }
 
 /// A form input (void element — no children).
-/// Pass arbitrary data-* attributes via [data].
+/// Pass arbitrary `data-*` attributes via [data].
 Node input({
   String type = 'text',
   String? name,
@@ -1130,8 +1391,8 @@ Node input({
   );
 }
 
-/// A multi-line text input.
-/// Pass arbitrary data-* attributes via [data].
+/// A multi-line text input (`<textarea>`).
+/// Pass arbitrary `data-*` attributes via [data].
 Node textarea({
   String? name,
   String? id,
@@ -1168,7 +1429,7 @@ Node textarea({
   );
 }
 
-/// A dropdown selector.
+/// A dropdown selector (`<select>`).
 Node select({
   String? name,
   String? id,
@@ -1179,6 +1440,7 @@ Node select({
   bool disabled = false,
   bool multiple = false,
   Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
   return Node(
     tag: 'select',
@@ -1187,7 +1449,7 @@ Node select({
       'id': id,
       'class': classes,
       'style': _styleAttr(style),
-      ..._extraAttrs(data: data),
+      ..._extraAttrs(data: data, aria: aria),
     },
     children: children,
     boolAttrs: [
@@ -1198,22 +1460,22 @@ Node select({
   );
 }
 
-/// An option inside a [select].
+/// An option inside a [select] (`<option>`).
 Node option({
   required String value,
-  required String content,
+  required Object content,
   bool selected = false,
   bool disabled = false,
 }) {
-  return Node(
-    tag: 'option',
-    content: content,
-    attrs: {'value': value},
+  return _contentNode(
+    'option',
+    content,
+    extra: {'value': value},
     boolAttrs: [if (selected) 'selected', if (disabled) 'disabled'],
   );
 }
 
-/// A grouped set of [option]s inside a [select].
+/// A grouped set of [option]s inside a [select] (`<optgroup>`).
 Node optgroup({
   required String label,
   List<Node>? children,
@@ -1227,7 +1489,7 @@ Node optgroup({
   );
 }
 
-/// A labelled group of form controls.
+/// A labelled group of form controls (`<fieldset>`).
 Node fieldset({
   String? id,
   String? classes,
@@ -1243,53 +1505,78 @@ Node fieldset({
   );
 }
 
-/// A caption for a [fieldset].
-Node legend(String content, {String? classes, Style? style}) {
-  return Node(
-    tag: 'legend',
-    content: content,
-    attrs: {'class': classes, 'style': _styleAttr(style)},
+/// A caption for a [fieldset] (`<legend>`).
+Node legend(Object content, {String? id, String? classes, Style? style}) {
+  return _contentNode(
+    'legend',
+    content,
+    id: id,
+    classes: classes,
+    style: style,
   );
 }
 
-/// A form label. Use [htmlFor] to associate it with an input's id.
-/// Supply either [content] for plain text or [children] for richer markup.
+/// A form label (`<label>`). Use [htmlFor] to associate it with an input's `id`.
+/// Supply either [content] (`String`, [Node], or `List<Node>`) or [children].
 Node label({
   String? htmlFor,
-  String? content,
+  Object? content,
+  String? id,
   String? classes,
   Style? style,
   List<Node>? children,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
-  return Node(
-    tag: 'label',
-    content: content,
-    attrs: {'for': htmlFor, 'class': classes, 'style': _styleAttr(style)},
+  return _contentNode(
+    'label',
+    content,
     children: children,
+    id: id,
+    classes: classes,
+    style: style,
+    extra: {'for': htmlFor},
+    data: data,
+    aria: aria,
   );
 }
 
 // SECTION: Tables
 
-/// A table.
-Node table({String? id, String? classes, Style? style, List<Node>? children}) {
-  return Node(
-    tag: 'table',
-    attrs: {'id': id, 'class': classes, 'style': _styleAttr(style)},
+/// A table (`<table>`).
+Node table({
+  String? id,
+  String? classes,
+  Style? style,
+  List<Node>? children,
+  String? role,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) {
+  return _containerNode(
+    'table',
+    id: id,
+    classes: classes,
+    style: style,
     children: children,
+    role: role,
+    data: data,
+    aria: aria,
   );
 }
 
-/// A table caption (rendered above the table).
-Node caption(String content, {String? classes, Style? style}) {
-  return Node(
-    tag: 'caption',
-    content: content,
-    attrs: {'class': classes, 'style': _styleAttr(style)},
+/// A table caption (`<caption>`) rendered above the table.
+Node caption(Object content, {String? id, String? classes, Style? style}) {
+  return _contentNode(
+    'caption',
+    content,
+    id: id,
+    classes: classes,
+    style: style,
   );
 }
 
-/// A table header group.
+/// A table header group (`<thead>`).
 Node thead({String? classes, Style? style, List<Node>? children}) {
   return Node(
     tag: 'thead',
@@ -1298,7 +1585,7 @@ Node thead({String? classes, Style? style, List<Node>? children}) {
   );
 }
 
-/// A table body group.
+/// A table body group (`<tbody>`).
 Node tbody({String? classes, Style? style, List<Node>? children}) {
   return Node(
     tag: 'tbody',
@@ -1307,7 +1594,7 @@ Node tbody({String? classes, Style? style, List<Node>? children}) {
   );
 }
 
-/// A table footer group.
+/// A table footer group (`<tfoot>`).
 Node tfoot({String? classes, Style? style, List<Node>? children}) {
   return Node(
     tag: 'tfoot',
@@ -1316,64 +1603,97 @@ Node tfoot({String? classes, Style? style, List<Node>? children}) {
   );
 }
 
-/// A table row.
-Node tr({String? classes, Style? style, List<Node>? children}) {
-  return Node(
-    tag: 'tr',
-    attrs: {'class': classes, 'style': _styleAttr(style)},
+/// A table row (`<tr>`).
+Node tr({
+  String? id,
+  String? classes,
+  Style? style,
+  List<Node>? children,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
+}) {
+  return _containerNode(
+    'tr',
+    id: id,
+    classes: classes,
+    style: style,
     children: children,
+    data: data,
+    aria: aria,
   );
 }
 
-enum Scope { col, row, colgroup, rowgroup }
+/// Accessible header cell scope values (`scope` attribute on [th]).
+enum Scope {
+  /// Header applies to all cells in its column (`col`).
+  col,
 
-/// A table header cell. Use [scope] to declare what it headers.
+  /// Header applies to all cells in its row (`row`).
+  row,
+
+  /// Header applies to a column group (`colgroup`).
+  colgroup,
+
+  /// Header applies to a row group (`rowgroup`).
+  rowgroup,
+}
+
+/// A table header cell (`<th>`). Use [scope] to declare what it headers.
 Node th({
-  String? content,
+  Object? content,
   int? colspan,
   int? rowspan,
   Scope? scope,
+  String? id,
   String? classes,
   Style? style,
   List<Node>? children,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
-  return Node(
-    tag: 'th',
-    content: content,
-    attrs: {
+  return _contentNode(
+    'th',
+    content,
+    children: children,
+    id: id,
+    classes: classes,
+    style: style,
+    extra: {
       'colspan': colspan?.toString(),
       'rowspan': rowspan?.toString(),
       'scope': scope?.name,
-      'class': classes,
-      'style': _styleAttr(style),
     },
-    children: children,
+    data: data,
+    aria: aria,
   );
 }
 
-/// A table data cell.
+/// A table data cell (`<td>`).
 Node td({
-  String? content,
+  Object? content,
   int? colspan,
   int? rowspan,
+  String? id,
   String? classes,
   Style? style,
   List<Node>? children,
+  Map<String, String> data = const {},
+  Map<String, String> aria = const {},
 }) {
-  return Node(
-    tag: 'td',
-    content: content,
-    attrs: {
-      'colspan': colspan?.toString(),
-      'rowspan': rowspan?.toString(),
-      'class': classes,
-      'style': _styleAttr(style),
-    },
+  return _contentNode(
+    'td',
+    content,
     children: children,
+    id: id,
+    classes: classes,
+    style: style,
+    extra: {'colspan': colspan?.toString(), 'rowspan': rowspan?.toString()},
+    data: data,
+    aria: aria,
   );
 }
 
-/// A group of columns — lets you apply styles to whole columns at once.
+/// A group of columns (`<colgroup>`) — lets you apply styles to whole columns at once.
 Node colgroup({String? classes, Style? style, List<Node>? children}) {
   return Node(
     tag: 'colgroup',
@@ -1382,7 +1702,7 @@ Node colgroup({String? classes, Style? style, List<Node>? children}) {
   );
 }
 
-/// A single column definition inside a [colgroup] (void element).
+/// A single column definition inside a [colgroup] (`<col>`, void element).
 Node col({int? span, String? classes, Style? style}) {
   return Node(
     tag: 'col',
