@@ -1,11 +1,11 @@
 /// A SwiftUI-inspired static site generator and type-safe HTML/CSS/SVG/Markdown
 /// builder for Dart.
 ///
-/// Compose layouts with [vStack], [hStack], [zStack], [grid], [wrap], and
-/// [container]; style elements with [Style] and [StyleSheet]; convert GFM
-/// Markdown and YAML frontmatter with [markdown] and [parseMarkdownDocument];
+/// Compose layouts with `vStack`, `hStack`, `zStack`, `grid`, `wrap`, and
+/// `container`; style elements with `Style` and `StyleSheet`; convert GFM
+/// Markdown and YAML frontmatter with `markdown` and `parseMarkdownDocument`;
 /// and render single pages or complete multi-page static sites with
-/// [renderHtml], [renderDocument], [emit], and [emitSite].
+/// `renderHtml`, `renderDocument`, `emit`, and `emitSite`.
 library;
 
 export 'src/argparse.dart';

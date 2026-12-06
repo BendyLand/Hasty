@@ -93,7 +93,7 @@ class BreadcrumbItem {
 }
 
 /// Accessible breadcrumb trail (`<nav aria-label="Breadcrumb">`).
-/// The final item (or any item without an [href]) is rendered as current text.
+/// The final item (or any item without a [BreadcrumbItem.href]) is rendered as current text.
 Node breadcrumb({
   required List<BreadcrumbItem> items,
   String separator = '/',
