@@ -651,7 +651,7 @@ Node buildSiteShell(
                               ),
                             ),
                             badge(
-                              'v1.0.0',
+                              'v1.0.1',
                               color: Colors.indigo,
                               variant: BadgeVariant.subtle,
                             ),
@@ -784,7 +784,7 @@ Node buildSiteShell(
         ],
         copyright: [
           txt('© 2026 Bland Logic LLC · Built in pure Dart with '),
-          strong('Hasty v1.0.0'),
+          strong('Hasty v1.0.1'),
           txt(' · Updated '),
           time('December 2026', datetime: '2026-12-06'),
         ],
@@ -841,7 +841,7 @@ Node buildHomePage({required bool prettyUrls}) {
       breadcrumb(
         items: const [
           BreadcrumbItem('Hasty', href: './index.html'),
-          BreadcrumbItem('v1.0.0 Flagship Showcase'),
+          BreadcrumbItem('v1.0.1 Flagship Showcase'),
         ],
       ),
 
@@ -2172,7 +2172,7 @@ Future<void> main(List<String> args) async {
 
   if (parser.flag('--help')) {
     print(
-      parser.formatHelp(header: 'Hasty v1.0.0 Flagship Site Builder — Flags:'),
+      parser.formatHelp(header: 'Hasty v1.0.1 Flagship Site Builder — Flags:'),
     );
     return;
   }

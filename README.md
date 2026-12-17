@@ -17,7 +17,7 @@ Add `hasty` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  hasty: ^1.0.0
+  hasty: ^1.0.1
 ```
 
 Or activate the CLI globally to scaffold and preview sites:

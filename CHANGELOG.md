@@ -1,3 +1,9 @@
+## 1.0.1
+
+### Bug Fixes & Windows Compatibility
+- Fixed `Parser` splitting Windows drive-letter positional arguments (e.g. `C:\Users\...`) on `:`, which previously rejected positional directory paths in `hasty init` and `hasty serve` on Windows with exit code `64`
+- Improved Windows path normalization and case-insensitive drive/root comparisons in `startStaticServer`, `hasty dev` file watching, and `emitSite(clean: true)` safety checks
+
 ## 1.0.0
 
 ### Multi-Platform Core & Architecture

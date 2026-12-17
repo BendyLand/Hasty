@@ -133,9 +133,17 @@ Future<void> emitSite(
   try {
     final dir = Directory(outputDir);
     if (clean && await dir.exists()) {
-      final absOut = dir.absolute.path;
-      final cwd = Directory.current.absolute.path;
-      if (absOut == '/' || absOut == cwd || outputDir.trim().isEmpty) {
+      final absOut = Uri.file(dir.absolute.path).toFilePath();
+      final cwd = Uri.file(Directory.current.absolute.path).toFilePath();
+      final isWindowsRoot =
+          Platform.isWindows && RegExp(r'^[a-zA-Z]:\\?$').hasMatch(absOut);
+      final sameAsCwd = Platform.isWindows
+          ? absOut.toLowerCase() == cwd.toLowerCase()
+          : absOut == cwd;
+      if (absOut == '/' ||
+          isWindowsRoot ||
+          sameAsCwd ||
+          outputDir.trim().isEmpty) {
         throw ArgumentError.value(
           outputDir,
           'outputDir',

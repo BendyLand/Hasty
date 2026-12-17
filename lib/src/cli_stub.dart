@@ -1,5 +1,5 @@
 /// Current version of the Hasty package and CLI.
-const hastyVersion = '1.0.0';
+const hastyVersion = '1.0.1';
 
 /// Returns the formatted CLI help text for the `hasty` executable.
 String formatCliUsage() =>

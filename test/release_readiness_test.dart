@@ -642,8 +642,34 @@ Detailed body content here.
           () => strictVal.parse(['--output', '--minify']),
           throwsA(isA<ArgParseException>()),
         );
+        // Allows Windows drive-letter positional paths without confusing `C:` for a flag
+        final winPosParser = Parser(allowPositional: true)
+          ..register('--port', 'Port', type: int, defaultsTo: 8080)
+          ..register(
+            '--template',
+            'Template',
+            type: String,
+            aliases: ['template'],
+          );
+        winPosParser.parse([
+          r'C:\Users\runneradmin\AppData\Local\Temp\my-blog',
+          '--port',
+          '0',
+          'template:blog',
+        ]);
+        expect(winPosParser.positional, [
+          r'C:\Users\runneradmin\AppData\Local\Temp\my-blog',
+        ]);
+        expect(winPosParser.option<int>('--port'), 0);
+        expect(winPosParser.option<String>('--template'), 'blog');
+
+        // Still rejects unknown hyphenated flags with `:` or `=`
         expect(
-          () => strictVal.parse(['--output', '--typo-unknown']),
+          () => winPosParser.parse(['--unknown:val']),
+          throwsA(isA<ArgParseException>()),
+        );
+        expect(
+          () => winPosParser.parse(['-u=val']),
           throwsA(isA<ArgParseException>()),
         );
       },
@@ -675,8 +701,18 @@ Detailed body content here.
           stopSignal: stopCompleter.future,
           onServerListening: portCompleter.complete,
         );
+        addTearDown(() {
+          if (!stopCompleter.isCompleted) stopCompleter.complete();
+        });
 
-        final port = await portCompleter.future;
+        final port = await Future.any<int>([
+          portCompleter.future,
+          cliFuture.then(
+            (code) => throw StateError(
+              '`hasty serve` exited prematurely with code $code before binding.',
+            ),
+          ),
+        ]);
         final (okCode, okBody, okCt) = await _httpGet(port, '/');
         expect(okCode, 200);
         expect(okBody, contains('<h1>Served</h1>'));

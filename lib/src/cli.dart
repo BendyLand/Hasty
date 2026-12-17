@@ -6,7 +6,7 @@ import 'package:hasty/src/argparse.dart';
 import 'package:mason_logger/mason_logger.dart';
 
 /// Current version of the Hasty package and CLI.
-const hastyVersion = '1.0.0';
+const hastyVersion = '1.0.1';
 
 const _liveReloadSnippet =
     '<script>'
@@ -158,9 +158,8 @@ Future<HttpServer> startStaticServer({
 }) async {
   final dir = Directory(dirPath);
   final rootPath = dir.absolute.path;
-  final normalizedRoot = rootPath.endsWith(Platform.pathSeparator)
-      ? rootPath
-      : '$rootPath${Platform.pathSeparator}';
+  final normalizedExactRoot = _normalizeFsPath(rootPath, isDir: false);
+  final normalizedRootCheck = _normalizeFsPath(rootPath, isDir: true);
 
   final server = await HttpServer.bind(host, port);
   final sseClients = <HttpResponse>{};
@@ -217,8 +216,6 @@ Future<HttpServer> startStaticServer({
 
           final candidate = File('$rootPath/$reqPath').absolute;
           final resolvedPath = _normalizeFsPath(candidate.path);
-          final normalizedRootCheck = _normalizeFsPath(normalizedRoot);
-          final normalizedExactRoot = _normalizeFsPath(rootPath);
 
           if (resolvedPath != normalizedExactRoot &&
               !resolvedPath.startsWith(normalizedRootCheck)) {
@@ -304,7 +301,21 @@ Future<void> _serveFile(
   await response.close();
 }
 
-String _normalizeFsPath(String p) => Uri.file(p).toFilePath();
+String _normalizeFsPath(String p, {bool isDir = false}) {
+  var normalized = Uri.file(p).toFilePath();
+  if (Platform.isWindows) {
+    normalized = normalized.toLowerCase();
+  }
+  if (isDir && !normalized.endsWith(Platform.pathSeparator)) {
+    normalized = '$normalized${Platform.pathSeparator}';
+  } else if (!isDir &&
+      normalized.length > 1 &&
+      normalized.endsWith(Platform.pathSeparator) &&
+      !(Platform.isWindows && RegExp(r'^[a-z]:\\$').hasMatch(normalized))) {
+    normalized = normalized.substring(0, normalized.length - 1);
+  }
+  return normalized;
+}
 
 Future<int> _runServeCommand(
   List<String> args,
@@ -457,7 +468,11 @@ Future<int> _runDevCommand(
     'Dev server live at http://$host:${server.port} — watching $watchDir',
   );
 
-  final absOutPrefix = _normalizeFsPath(outDirEntity.absolute.path);
+  final absOutExact = _normalizeFsPath(outDirEntity.absolute.path);
+  final absOutPrefix = _normalizeFsPath(
+    outDirEntity.absolute.path,
+    isDir: true,
+  );
   Timer? debounce;
   var building = false;
   var queuedRebuild = false;
@@ -496,7 +511,9 @@ Future<int> _runDevCommand(
   if (FileSystemEntity.isWatchSupported && Directory(watchDir).existsSync()) {
     watchSub = Directory(watchDir).watch(recursive: true).listen((event) {
       final eventPath = _normalizeFsPath(File(event.path).absolute.path);
-      if (eventPath.startsWith(absOutPrefix)) return;
+      if (eventPath == absOutExact || eventPath.startsWith(absOutPrefix)) {
+        return;
+      }
       if (eventPath.contains('/.dart_tool/') ||
           eventPath.contains(r'\.dart_tool\') ||
           eventPath.contains('/.git/') ||

@@ -67,6 +67,34 @@ final class Parser {
     return _aliasToCanonical[raw];
   }
 
+  /// Finds the earliest `=` or `:` separator index only when the prefix before
+  /// it resolves to a registered flag or when [item] begins with `-`.
+  ///
+  /// This prevents Windows drive-letter positional paths (e.g. `C:\Users\...`)
+  /// from being misclassified as `C:` unknown flags.
+  int _findFlagValueSeparator(String item) {
+    final eqIdx = item.indexOf('=');
+    final colonIdx = item.indexOf(':');
+    final firstIdx = (eqIdx != -1 && colonIdx != -1)
+        ? min(eqIdx, colonIdx)
+        : (eqIdx != -1 ? eqIdx : colonIdx);
+    if (firstIdx == -1) return -1;
+
+    final prefix = item.substring(0, firstIdx);
+    if (item.startsWith('-') || _resolveKey(prefix) != null) {
+      return firstIdx;
+    }
+
+    // If `:` was merely part of a positional value (like `C:\path`), check
+    // whether an `=` prefix would still match a registered bare alias.
+    if (eqIdx != -1 &&
+        eqIdx != firstIdx &&
+        _resolveKey(item.substring(0, eqIdx)) != null) {
+      return eqIdx;
+    }
+    return -1;
+  }
+
   String? _resolveNegatedBoolKey(String raw) {
     if (!raw.startsWith('--no-') || raw.length <= 5) return null;
     final positiveName = '--${raw.substring(5)}';
@@ -139,11 +167,7 @@ final class Parser {
 
       var item = args[i];
       String? rawVal;
-      final eqIdx = item.indexOf('=');
-      final colonIdx = item.indexOf(':');
-      final splitIdx = (eqIdx != -1 && colonIdx != -1)
-          ? min(eqIdx, colonIdx)
-          : (eqIdx != -1 ? eqIdx : colonIdx);
+      final splitIdx = _findFlagValueSeparator(item);
       if (splitIdx != -1) {
         rawVal = item.substring(splitIdx + 1);
         item = item.substring(0, splitIdx);

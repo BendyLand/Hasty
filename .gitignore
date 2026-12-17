@@ -6,6 +6,7 @@ pubspec.lock
 build/
 plan.txt
 review_notes.md
+errs.md
 sample_site.html
 
 # Local development scripts and binaries
